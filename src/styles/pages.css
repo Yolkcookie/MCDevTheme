@@ -1,0 +1,2256 @@
+/* ==========================================================================
+   开发者平台各核心业务页面专项精修
+   覆盖：广场、作品管理、发布编辑、反馈、数据分析、收益、榜单、账号、折扣特卖、活动/推广/秒杀、消息、登录页
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 广场主页（#/square）
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .banner,
+html[data-mcdev-enabled="true"] .news,
+html[data-mcdev-enabled="true"] .guides,
+html[data-mcdev-enabled="true"] .datas,
+html[data-mcdev-enabled="true"] .publish-container,
+html[data-mcdev-enabled="true"] .works-list {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .banner,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .news,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .guides,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .datas,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .publish-container,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .works-list,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .banner,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .news,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .guides,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .datas,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .publish-container,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .works-list {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .banner {
+  overflow: hidden;
+}
+
+/* 手机端广场轮播卡片去多余上下留白，卡片高度随轮播自适应 */
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .banner,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .banner .el-carousel {
+  padding: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .banner .el-carousel__container {
+  height: 196px !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .banner .el-carousel__indicators--outside {
+  margin: 0 !important;
+  padding: 6px 0 8px !important;
+  line-height: 1 !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .banner .el-carousel__item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .banner .el-carousel__item img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .news,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .guides,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .datas,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .publish-container,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .works-list {
+  padding: 14px 14px !important;
+}
+
+html[data-mcdev-enabled="true"] .no-banner-content {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-muted) !important;
+}
+
+html[data-mcdev-enabled="true"] .news,
+html[data-mcdev-enabled="true"] .guides,
+html[data-mcdev-enabled="true"] .datas,
+html[data-mcdev-enabled="true"] .publish-container,
+html[data-mcdev-enabled="true"] .works-list {
+  padding: 16px 20px !important;
+}
+
+html[data-mcdev-enabled="true"] .news_header,
+html[data-mcdev-enabled="true"] .guides_header,
+html[data-mcdev-enabled="true"] .datas .datas-header,
+html[data-mcdev-enabled="true"] .release-header,
+html[data-mcdev-enabled="true"] .work_header {
+  color: var(--mcdev-text-primary) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--mcdev-border-hairline);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+html[data-mcdev-enabled="true"] .news li,
+html[data-mcdev-enabled="true"] .guides_content .guides_content_head,
+html[data-mcdev-enabled="true"] .platform .guides_content_head {
+  border-bottom: 1px solid var(--mcdev-border-hairline) !important;
+  color: var(--mcdev-text-primary) !important;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+html[data-mcdev-enabled="true"] .news li:hover {
+  background-color: var(--mcdev-bg-surface-hover) !important;
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"] .guides li,
+html[data-mcdev-enabled="true"] .platform_tools {
+  border-radius: var(--mcdev-radius-sm);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+html[data-mcdev-enabled="true"] .guides li:hover,
+html[data-mcdev-enabled="true"] .platform_tools:hover {
+  background-color: var(--mcdev-bg-surface-hover) !important;
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"] .more-analysis {
+  color: var(--mcdev-text-muted) !important;
+  transition: color 0.14s ease;
+}
+
+html[data-mcdev-enabled="true"] .more-analysis:hover {
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"] .news .news_content,
+html[data-mcdev-enabled="true"] .guides .guides_content,
+html[data-mcdev-enabled="true"] .guides .platform,
+html[data-mcdev-enabled="true"] .platform > ul {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .news .news_content,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .guides .guides_content,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .guides .platform {
+  height: auto !important;
+  max-height: 280px !important;
+}
+
+html[data-mcdev-enabled="true"] .works-list .content {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+html[data-mcdev-enabled="true"] .datas {
+  height: auto !important;
+  min-height: 224px;
+}
+
+html[data-mcdev-enabled="true"] .datas .desc {
+  color: var(--mcdev-text-muted) !important;
+  margin-bottom: 14px !important;
+  line-height: 1.55 !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .desc p {
+  margin: 0 !important;
+  line-height: 1.55 !important;
+}
+
+/* 最新数据指标卡片化网格排版：桌面端 4 列、窄屏与手机端 2×2 四宫格，彻底消除上下挤叠 */
+html[data-mcdev-enabled="true"] .datas .datas-content,
+html[data-mcdev-enabled="true"] .datas .datas-content .have-component {
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-content .have-component .el-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-content .have-component .el-row::before,
+html[data-mcdev-enabled="true"] .datas .datas-content .have-component .el-row::after {
+  display: none !important;
+  content: none !important;
+}
+
+@media (max-width: 1180px) {
+  html[data-mcdev-enabled="true"] .datas .datas-content .have-component .el-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .datas .datas-content .have-component .el-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-content .data-item {
+  width: auto !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 13px 10px !important;
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  border: 1px solid var(--mcdev-border-hairline) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="oreui"] .datas .datas-content .data-item {
+  background-color: #363738 !important;
+  border: 2px solid #1e1e1f !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.25) !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-content .data-item > p:first-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.3 !important;
+  color: var(--mcdev-text-secondary) !important;
+  white-space: nowrap !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-content .data-item > p:first-child .icon {
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-number {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  margin: 2px 0 !important;
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+  color: var(--mcdev-text-primary) !important;
+  font-weight: 700 !important;
+  word-break: break-all !important;
+}
+
+/* 原站趋势箭头真实像素为 10x14 却贴在 20x20 左上角；改用矢量遮罩 + 变量着色，全主题与自定义色实时精准联动 */
+html[data-mcdev-enabled="true"] .datas .datas-number .icon {
+  display: inline-block !important;
+  width: 14px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-number .icon.diamond-down {
+  background-image: none !important;
+  background-color: var(--mcdev-primary) !important;
+  filter: none !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M3 0h4v8h3v2H8v2H6v2H4v-2H2v-2H0V8h3V0z' fill='%23000'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M3 0h4v8h3v2H8v2H6v2H4v-2H2v-2H0V8h3V0z' fill='%23000'/%3E%3C/svg%3E") !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: 10px 14px !important;
+  mask-size: 10px 14px !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-number .icon.diamond-up {
+  background-image: none !important;
+  background-color: var(--mcdev-danger-text, #d93829) !important;
+  filter: none !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M4 0h2v2h2v2h2v2H7v8H3V6H0V4h2V2h2V0z' fill='%23000'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M4 0h2v2h2v2h2v2H7v8H3V6H0V4h2V2h2V0z' fill='%23000'/%3E%3C/svg%3E") !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: 10px 14px !important;
+  mask-size: 10px 14px !important;
+}
+
+html[data-mcdev-enabled="true"] .datas .datas-content .data-item > p.color3 {
+  margin: 0 !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  color: var(--mcdev-text-muted) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-pixel-font="true"] .datas .datas-number {
+  font-family: var(--mcdev-font-heading) !important;
+}
+
+html[data-mcdev-enabled="true"] .publish-container {
+  height: auto !important;
+  min-height: 156px;
+}
+
+html[data-mcdev-enabled="true"] .publish-container .release-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+
+html[data-mcdev-enabled="true"] .publish-container .release-btn {
+  margin: 0 auto !important;
+}
+
+html[data-mcdev-enabled="true"] .release-title {
+  color: var(--mcdev-text-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .el-carousel__button {
+  background-color: var(--mcdev-secondary-bg) !important;
+  opacity: 0.6;
+  transition: opacity 0.14s ease, background-color 0.14s ease;
+}
+
+html[data-mcdev-enabled="true"] .el-carousel__button:hover {
+  opacity: 0.92;
+}
+
+html[data-mcdev-enabled="true"] .el-carousel__indicator.is-active .el-carousel__button {
+  background-color: var(--mcdev-primary-tint) !important;
+  opacity: 1;
+}
+
+/* 作品榜单 #opusTab：在广场紧凑卡片与手机端改为 2 列等宽规整矩阵，隐藏无意义的左右翻页箭头并消除 OreUI 错层 */
+html[data-mcdev-enabled="true"] .works-list #opusTab {
+  position: relative !important;
+  margin-bottom: 10px !important;
+}
+
+html[data-mcdev-enabled="true"] .works-list #opusTab .arrowLeft,
+html[data-mcdev-enabled="true"] .works-list #opusTab .arrowRight {
+  display: none !important;
+}
+
+html[data-mcdev-enabled="true"] .works-list #opusTab > .el-row {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .works-list #opusTab .tabs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  height: auto !important;
+}
+
+html[data-mcdev-enabled="true"] .works-list #opusTab .tabs .tab-box,
+html[data-mcdev-enabled="true"] .works-list #opusTab .tabs .tab-box .container {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+html[data-mcdev-enabled="true"] .works-list #opusTab .tabs .tab-box .MC_linkListC_tile,
+html[data-mcdev-enabled="true"] .works-list #opusTab .tabs .tab-box .tab-item:not(.nav):not(.transparent) {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  justify-content: center !important;
+  text-align: center !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-sizing: border-box !important;
+}
+
+/* OreUI 作品榜单多行矩阵中统一等高 36px，未选态保留立体浅石边，选中态等高沉绿白条，彻底齐平不参差 */
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .works-list #opusTab .tabs .tab-box .MC_linkListC_tile:not(.active),
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .works-list #opusTab .tabs .tab-box .tab-item:not(.nav):not(.transparent):not(.active) {
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 8px 4px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .works-list #opusTab .tabs .tab-box .MC_linkListC_tile.active,
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .works-list #opusTab .tabs .tab-box .tab-item.active:not(.nav):not(.transparent) {
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 2px 8px 0 !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.25), inset 0 -2px 0 #1f5c10 !important;
+}
+
+/* 作品榜单主页面 (.listView) 标签页字号与 OreUI 4px 按压落差 */
+html[data-mcdev-enabled="true"] .listView .tabs .tab-box .MC_linkListC_tile,
+html[data-mcdev-enabled="true"] .listView .tabs .tab-box .tab-item:not(.nav):not(.transparent) {
+  height: 36px !important;
+  min-width: auto !important;
+  width: auto !important;
+  padding: 0 14px !important;
+  line-height: 1.2 !important;
+  font-size: 13.5px !important;
+  white-space: nowrap !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .listView .tabs .tab-box .MC_linkListC_tile:not(.active),
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .listView .tabs .tab-box .tab-item:not(.nav):not(.transparent):not(.active) {
+  height: 38px !important;
+  padding: 0 14px 4px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .listView .tabs .tab-box .MC_linkListC_tile.active,
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .listView .tabs .tab-box .tab-item.active:not(.nav):not(.transparent) {
+  height: 34px !important;
+  margin-top: 4px !important;
+  padding: 0 14px !important;
+}
+
+html[data-mcdev-enabled="true"] .works-list .tabs .tab-box .MC_linkListC_tile span,
+html[data-mcdev-enabled="true"] .works-list .tabs .tab-box .tab-item:not(.nav):not(.transparent) span,
+html[data-mcdev-enabled="true"] .works-list .tabs .tab-box .tab-item .tab-item-title,
+html[data-mcdev-enabled="true"] .listView .tabs .tab-box .MC_linkListC_tile span,
+html[data-mcdev-enabled="true"] .listView .tabs .tab-box .tab-item:not(.nav):not(.transparent) span,
+html[data-mcdev-enabled="true"] .listView .tabs .tab-box .tab-item .tab-item-title {
+  height: auto !important;
+  font-size: inherit !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* 清除作品榜单外层 .main 残留原站浅黄背景 */
+html[data-mcdev-enabled="true"] .works-list .main,
+html[data-mcdev-enabled="true"] .listView .main {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-mcdev-enabled="true"] .MC_FeaturesTable_modal_dialog,
+html[data-mcdev-enabled="true"] .MC_FeaturesTable_modal_dialog_label,
+html[data-mcdev-enabled="true"] .MC_FeaturesTable_modal_dialog_desc {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-color: var(--mcdev-border-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. 通用表单卡片 / 上架与资源管理 / 发布与编辑页 / 折扣特卖 / 玩家反馈管理
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .auto-card {
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .auto-card,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .auto-card {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .card-header,
+html[data-mcdev-enabled="true"] .edit-head {
+  background-color: var(--mcdev-table-header-bg) !important;
+  background-image: var(--mcdev-table-header-image, none) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-bottom: var(--mcdev-border-width) solid var(--mcdev-border-subtle) !important;
+  font-weight: 700 !important;
+}
+
+html[data-mcdev-enabled="true"] .card-content,
+html[data-mcdev-enabled="true"] .edit-con {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+}
+
+/* 修复发布编辑页只读卡片 .card-disable::before 黑色遮罩与辅助说明文字低对比度 */
+html[data-mcdev-enabled="true"] .card-content p,
+html[data-mcdev-enabled="true"] .card-content .tip,
+html[data-mcdev-enabled="true"] .card-content .desc {
+  color: var(--mcdev-text-muted) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] .card-disable::before {
+  background-color: rgba(255, 255, 255, 0.36) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .card-disable::before {
+  background-color: rgba(0, 0, 0, 0.24) !important;
+}
+
+/* 彻底修复折扣特卖页 (#/activity) 黑底 .edit-con-info、白色标题/状态字与残留绿字 */
+html[data-mcdev-enabled="true"] .edit-con .edit-con-info,
+html[data-mcdev-enabled="true"] .edit-con-info {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+}
+
+html[data-mcdev-enabled="true"] .edit-con .edit-con-info *,
+html[data-mcdev-enabled="true"] .edit-con .edit-con-title,
+html[data-mcdev-enabled="true"] .edit-con.activity_header,
+html[data-mcdev-enabled="true"] .edit-con.activity_header h1,
+html[data-mcdev-enabled="true"] .edit-con.activity_header h2,
+html[data-mcdev-enabled="true"] .edit-con.activity_header h3,
+html[data-mcdev-enabled="true"] .edit-con.activity_header p,
+html[data-mcdev-enabled="true"] .edit-con.activity_header div,
+html[data-mcdev-enabled="true"] .edit-con.activity_header span {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] :not(.Edit) > .edit-con > div > span:not(.tag):not(.button),
+html[data-mcdev-enabled="true"] .edit-con.activity_header .time,
+html[data-mcdev-enabled="true"] .edit-con.activity_header .sub-title {
+  color: var(--mcdev-text-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .edit-con .add,
+html[data-mcdev-enabled="true"] .edit-con p.add,
+html[data-mcdev-enabled="true"] .edit-con span.add {
+  color: var(--mcdev-link) !important;
+  cursor: pointer;
+}
+
+html[data-mcdev-enabled="true"] .edit-con .add:hover {
+  color: var(--mcdev-link-hover) !important;
+  text-decoration: underline;
+}
+
+/* 折扣特卖下方合辑/秒杀列标题（修复浅色主题白字隐形） */
+html[data-mcdev-enabled="true"] .bundle-col-title,
+html[data-mcdev-enabled="true"] .flashsale-col-title,
+html[data-mcdev-enabled="true"] .bundle-row .bundle-col-title,
+html[data-mcdev-enabled="true"] .flashsale-row .flashsale-col-title {
+  color: var(--mcdev-text-primary) !important;
+  font-weight: 700 !important;
+}
+
+html[data-mcdev-enabled="true"] .configWrapper,
+html[data-mcdev-enabled="true"] .feedbackManagement {
+  background-color: transparent !important;
+  color: var(--mcdev-text-primary) !important;
+  border-bottom-color: var(--mcdev-border-subtle) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .configWrapper .configText,
+html[data-mcdev-enabled="true"] .text-page-pe {
+  color: var(--mcdev-text-primary) !important;
+}
+
+/* 修复玩家反馈表格右侧操作列按钮裁切 */
+html[data-mcdev-enabled="true"] .feedbackManagement .el-table__header,
+html[data-mcdev-enabled="true"] .feedbackManagement .el-table__body {
+  width: 100% !important;
+}
+
+html[data-mcdev-enabled="true"] .feedbackManagement .el-table .cell {
+  overflow: visible !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+
+html[data-mcdev-enabled="true"] .btn-operate {
+  min-width: 60px !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. 数据分析（#/dataAnalysis/*）与 ECharts Canvas 浅色自适应
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .Edit {
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .Edit,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .Edit {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--mcdev-border-hairline) !important;
+  color: var(--mcdev-text-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .header .content {
+  color: var(--mcdev-text-muted) !important;
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .header .content:hover {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .header .currentTime {
+  color: var(--mcdev-link) !important;
+  font-weight: 700 !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .line {
+  background-color: var(--mcdev-border-hairline) !important;
+}
+
+/* 指标筛选胶囊与对比工具按钮（统一 10px 间距、舒展高度 34px、强制匹配清晰文字色） */
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .compare-buttons {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .tag,
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .compare-buttons .button,
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .add {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  height: auto !important;
+  min-height: 34px !important;
+  line-height: 1.2 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  padding: 6px 14px calc(6px + var(--mcdev-btn-bottom-pad)) !important;
+  background: var(--mcdev-secondary-bg) !important;
+  color: var(--mcdev-text-on-secondary) !important;
+  border: var(--mcdev-border-width) solid var(--mcdev-secondary-border) !important;
+  border-radius: var(--mcdev-radius-sm) !important;
+  box-shadow: var(--mcdev-btn-secondary-shadow) !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.12s ease !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .tag *,
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .compare-buttons .button *,
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .add * {
+  color: var(--mcdev-text-on-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="snow"] .Edit .edit-con .tags .tag {
+  border-radius: 999px !important;
+  padding: 6px 16px !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .tag:not(.currentTag):hover,
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .compare-buttons .button:hover,
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .add:hover {
+  background: var(--mcdev-secondary-hover) !important;
+  color: var(--mcdev-text-on-secondary) !important;
+  border-color: var(--mcdev-primary) !important;
+  box-shadow: var(--mcdev-btn-secondary-hover-shadow) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="oreui"] .Edit .edit-con .tags .tag:not(.currentTag):hover,
+html[data-mcdev-enabled="true"][data-mcdev-family="oreui"] .Edit .edit-con .compare .compare-buttons .button:hover,
+html[data-mcdev-enabled="true"][data-mcdev-family="oreui"] .Edit .edit-con .compare .add:hover {
+  border-color: #1e1e1f !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .currentTag {
+  background: var(--mcdev-primary) !important;
+  color: var(--mcdev-text-on-primary) !important;
+  border-color: var(--mcdev-border-strong) !important;
+  box-shadow: var(--mcdev-btn-primary-shadow) !important;
+  font-weight: 700 !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .currentTag:hover {
+  background: var(--mcdev-primary-hover) !important;
+  color: var(--mcdev-text-on-primary) !important;
+  border-color: var(--mcdev-border-strong) !important;
+  box-shadow: var(--mcdev-btn-primary-hover-shadow) !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .currentTag,
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .currentTag *,
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .currentTag:hover,
+html[data-mcdev-enabled="true"] .Edit .edit-con .tags .currentTag:hover * {
+  color: var(--mcdev-text-on-primary) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .Edit .edit-con .tags .currentTag,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .Edit .edit-con .tags .currentTag:hover,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .Edit .edit-con .tags .currentTag,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .Edit .edit-con .tags .currentTag:hover {
+  border-color: transparent !important;
+}
+
+/* 数据分析对比作品标签：统一 Flex 换行对齐，消除原站灰黑左框与直角竖条捅出圆角，改用精致圆点色标 + 清晰细矢量关闭图标 */
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .compare-details {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .compare-details .add {
+  height: 34px !important;
+  min-height: 34px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 10px 0 11px !important;
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace:hover {
+  background-color: var(--mcdev-bg-surface-hover) !important;
+  border-color: var(--mcdev-border-strong) !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace .color {
+  position: static !important;
+  width: 9px !important;
+  height: 9px !important;
+  min-width: 9px !important;
+  border-radius: 50% !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="oreui"] .Edit .edit-con .compare .itemDataTrace .color,
+html[data-mcdev-enabled="true"][data-mcdev-theme="industrial-slate"] .Edit .edit-con .compare .itemDataTrace .color {
+  width: 8px !important;
+  height: 8px !important;
+  min-width: 8px !important;
+  border-radius: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace .compare-content {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--mcdev-text-primary) !important;
+  line-height: 1.2 !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace .compare-content .common-text-limit-1 {
+  padding-right: 0 !important;
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace .deletItem {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: var(--mcdev-radius-sm) !important;
+  flex-shrink: 0 !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace .deletItem:hover {
+  background-color: rgba(202, 54, 54, 0.14) !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace .deletItem .icon-close {
+  display: inline-block !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin: 0 !important;
+  background-image: none !important;
+  background-color: var(--mcdev-text-muted) !important;
+  filter: none !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 2.2l7.6 7.6M9.8 2.2l-7.6 7.6' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: 12px 12px !important;
+  mask-size: 12px 12px !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html[data-mcdev-enabled="true"] .Edit .edit-con .compare .itemDataTrace .deletItem:hover .icon-close {
+  background-color: var(--mcdev-danger-text) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] .Edit canvas,
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] [_echarts_instance_] canvas {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.06) saturate(1.18) !important;
+  border-radius: var(--mcdev-radius-md);
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .Edit canvas,
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] [_echarts_instance_] canvas {
+  background-color: var(--mcdev-bg-surface-sunken);
+  border: 1px solid var(--mcdev-border-hairline);
+  border-radius: var(--mcdev-radius-md);
+}
+
+/* 收益结算页顶部个税与结算提醒横幅（彻底消除浅色主题纯黑底块） */
+html[data-mcdev-enabled="true"] .head-title-box,
+html[data-mcdev-enabled="true"] .head-title-box.el-row {
+  background-color: var(--mcdev-primary-soft) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  padding: 12px 16px !important;
+  margin-bottom: 14px !important;
+  line-height: 1.6 !important;
+}
+
+html[data-mcdev-enabled="true"] .head-title-box .head-title,
+html[data-mcdev-enabled="true"] .head-title-box a.head-title {
+  color: var(--mcdev-text-primary) !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+}
+
+html[data-mcdev-enabled="true"] .head-title-box a.head-title:hover {
+  color: var(--mcdev-link) !important;
+}
+
+/* 作品推广券页空状态（修复浅色主题白底白字与暗色主题低对比暗棕文字） */
+html[data-mcdev-enabled="true"] .empty-container .text-empty-title {
+  color: var(--mcdev-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+html[data-mcdev-enabled="true"] .empty-container .text-empty-des,
+html[data-mcdev-enabled="true"] .empty-container .text-empty-des p {
+  color: var(--mcdev-text-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .empty-container .text-empty-des a {
+  color: var(--mcdev-link) !important;
+  font-weight: 600 !important;
+}
+
+html[data-mcdev-enabled="true"] .empty-container .text-empty-des a:hover {
+  color: var(--mcdev-link-hover) !important;
+  text-decoration: underline !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. 作品榜单（#/statistics/depWorkList）
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .listView .list-box {
+  background-color: var(--mcdev-bg-surface) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  overflow: hidden;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .listView .list-box,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .listView .list-box {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .listView .list-box .list-title {
+  background-color: var(--mcdev-table-header-bg) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-bottom: 1px solid var(--mcdev-table-border) !important;
+  font-weight: 700 !important;
+  margin-bottom: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .listView .header,
+html[data-mcdev-enabled="true"] .works-list .header {
+  background: var(--mcdev-bg-surface-alt) !important;
+  color: var(--mcdev-text-secondary) !important;
+  border-bottom: 1px solid var(--mcdev-table-border) !important;
+}
+
+html[data-mcdev-enabled="true"] .listView .details,
+html[data-mcdev-enabled="true"] .works-list .details {
+  border-bottom: 1px solid var(--mcdev-table-border) !important;
+  color: var(--mcdev-text-primary) !important;
+  background-color: transparent !important;
+  transition: background-color 0.12s ease;
+}
+
+html[data-mcdev-enabled="true"] .listView .details:hover,
+html[data-mcdev-enabled="true"] .works-list .details:hover {
+  background-color: var(--mcdev-table-row-hover-bg) !important;
+}
+
+html[data-mcdev-enabled="true"] .top-details {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  line-height: 1 !important;
+  background-image: none !important;
+  background-color: #eab308 !important;
+  color: #1e1e1f !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  border: 1.5px solid #926800 !important;
+  border-radius: var(--mcdev-radius-sm) !important;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="snow"] .down {
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="snow"] .down > i {
+  border-top-color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="cool-dark"] .down {
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="cool-dark"] .down > i {
+  border-top-color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="warm-wood"] .down {
+  color: #945d32 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="warm-wood"] .down > i {
+  border-top-color: #945d32 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .up {
+  color: #ff9885 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .up > i {
+  border-bottom-color: #ff9885 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] .up {
+  color: #c83222 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] .up > i {
+  border-bottom-color: #c83222 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. 账号管理 / 等级 / 贡献 / 信用分（#/level，彻底清除上方黑底板与右端裁切）
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .body,
+html[data-mcdev-enabled="true"] .contribute-container,
+html[data-mcdev-enabled="true"] .score-container {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_Theme_Legends,
+html[data-mcdev-enabled="true"] .container .MC_Bg_Core__off-black,
+html[data-mcdev-enabled="true"] .container .MC_Tabs,
+html[data-mcdev-enabled="true"] .container .MC_TabsA,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tabpanels,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist_container,
+html[data-mcdev-enabled="true"] .body .MC_Tabs,
+html[data-mcdev-enabled="true"] .body .MC_Tabs_tablist,
+html[data-mcdev-enabled="true"] .body .MC_Tabs_tabpanels,
+html[data-mcdev-enabled="true"] .body .MC_Tabs_tablist_container {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist {
+  max-width: 100% !important;
+  overflow: visible !important;
+  padding: 2px 0 12px !important;
+  border-bottom: 1px solid var(--mcdev-border-subtle) !important;
+  margin-bottom: 14px !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_TabsA::before,
+html[data-mcdev-enabled="true"] .container .MC_TabsA::after,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist::after,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tabpanels::before,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tabpanels::after,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tabpanels_panel::before {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-mcdev-enabled="true"] .container hr,
+html[data-mcdev-enabled="true"] .container .MC_Divider {
+  border-color: var(--mcdev-border-subtle) !important;
+  background-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist_container {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist_tab,
+html[data-mcdev-enabled="true"] .body .MC_Tabs_tablist_tab {
+  min-width: 108px !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 58px !important;
+  padding: 8px 16px !important;
+  flex: 0 1 auto !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .container .MC_Tabs_tablist_tab,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .body .MC_Tabs_tablist_tab {
+  min-width: auto !important;
+  min-height: 44px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist_tab .level_tab_btn {
+  width: auto !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist_tab p,
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist_tab span,
+html[data-mcdev-enabled="true"] .body .MC_Tabs_tablist_tab p,
+html[data-mcdev-enabled="true"] .body .MC_Tabs_tablist_tab span {
+  white-space: nowrap;
+  height: auto !important;
+  line-height: 1.35 !important;
+}
+
+html[data-mcdev-enabled="true"] .container .MC_Tabs_tablist .btn {
+  width: auto !important;
+  height: auto !important;
+  margin-left: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent,
+html[data-mcdev-enabled="true"] .body .level,
+html[data-mcdev-enabled="true"] .contribute-container .contribute,
+html[data-mcdev-enabled="true"] .score-container .score {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  padding: 20px 24px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .body .userContent,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .body .level,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .contribute-container .contribute,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .score-container .score,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .body .userContent,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .body .level,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .contribute-container .contribute,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .score-container .score {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent p,
+html[data-mcdev-enabled="true"] .body .userContent .authInfo,
+html[data-mcdev-enabled="true"] .body .userContent .authInfo *:not(.MC_Button_Primary):not(.MC_Button_Primary *):not(.el-button):not(.el-button *):not(button):not(button *) {
+  color: var(--mcdev-text-primary) !important;
+}
+
+/* 账号管理与竞拍页「退回竞拍保证金」行内按钮：垂直居中对齐、尺寸小巧得体、强制匹配清晰字色 */
+html[data-mcdev-enabled="true"] .body .userContent .el-row:has(.backDeposit) {
+  display: flex !important;
+  align-items: center !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .backDeposit > .MC_Button_Primary,
+html[data-mcdev-enabled="true"] .calendar .deposit .backDeposit > .MC_Button_Primary {
+  min-height: 28px !important;
+  height: auto !important;
+  padding: 4px 12px calc(4px + var(--mcdev-btn-bottom-pad)) !important;
+  font-size: 12.5px !important;
+  color: var(--mcdev-text-on-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .backDeposit > .MC_Button_Primary *,
+html[data-mcdev-enabled="true"] .calendar .deposit .backDeposit > .MC_Button_Primary * {
+  color: var(--mcdev-text-on-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .line {
+  background-color: var(--mcdev-border-hairline) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .tax-desc,
+html[data-mcdev-enabled="true"] .body .userContent .behavior,
+html[data-mcdev-enabled="true"] .body .userContent .remainDay_text,
+html[data-mcdev-enabled="true"] .body .level .level-exp .light {
+  color: var(--mcdev-text-muted) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .modify,
+html[data-mcdev-enabled="true"] .body .userContent .qqmodify,
+html[data-mcdev-enabled="true"] .body .userContent .upload-text,
+html[data-mcdev-enabled="true"] .body .userContent .remainDay_text_green {
+  color: var(--mcdev-link) !important;
+  cursor: pointer;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .modify:hover,
+html[data-mcdev-enabled="true"] .body .userContent .qqmodify:hover,
+html[data-mcdev-enabled="true"] .body .userContent .upload-text:hover {
+  color: var(--mcdev-link-hover) !important;
+  text-decoration: underline;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .blue {
+  color: var(--mcdev-info-text) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .authInfo,
+html[data-mcdev-enabled="true"] .body .level .level-notice,
+html[data-mcdev-enabled="true"] .body .level .level-explain,
+html[data-mcdev-enabled="true"] .contribute-container .contribute .text-tip,
+html[data-mcdev-enabled="true"] .contribute-container .contribute .contribute-explain,
+html[data-mcdev-enabled="true"] .score-container .score .score-explain,
+html[data-mcdev-enabled="true"] .alert-instruction {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+}
+
+/* 账号管理全子页（基础等级 / 月度能力贡献 / 信用分 / 协作成员管理）彻底清除浅色主题隐形白字、原站绿字与黑底块 */
+html[data-mcdev-enabled="true"] .body .level p,
+html[data-mcdev-enabled="true"] .body .level .level-explain p,
+html[data-mcdev-enabled="true"] .body .level .level-explain li,
+html[data-mcdev-enabled="true"] .body .level .level-explain strong,
+html[data-mcdev-enabled="true"] .contribute-container .contribute p,
+html[data-mcdev-enabled="true"] .contribute-container .contribute .contribute-details p,
+html[data-mcdev-enabled="true"] .contribute-container .contribute .contribute-explain p,
+html[data-mcdev-enabled="true"] .contribute-container .contribute .contribute-explain li,
+html[data-mcdev-enabled="true"] .contribute-container .contribute .contribute-explain strong,
+html[data-mcdev-enabled="true"] .score-container .score p,
+html[data-mcdev-enabled="true"] .score-container .score .score-explain p,
+html[data-mcdev-enabled="true"] .score-container .score .score-explain li,
+html[data-mcdev-enabled="true"] .score-container .score .score-explain strong,
+html[data-mcdev-enabled="true"] .members .has-hr h5,
+html[data-mcdev-enabled="true"] .members .has-hr p,
+html[data-mcdev-enabled="true"] .members .has-hr b {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .level .level-explain .lightgrey,
+html[data-mcdev-enabled="true"] .contribute-container .contribute .contribute-explain .lightgrey,
+html[data-mcdev-enabled="true"] .score-container .score .score-explain .lightgrey,
+html[data-mcdev-enabled="true"] .score-container .score .score-explain .lightgrey p,
+html[data-mcdev-enabled="true"] .score-container .score .line2,
+html[data-mcdev-enabled="true"] .members .has-hr h5 {
+  color: var(--mcdev-text-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .level a,
+html[data-mcdev-enabled="true"] .contribute-container a,
+html[data-mcdev-enabled="true"] .score-container a {
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"] .body .level a:hover,
+html[data-mcdev-enabled="true"] .contribute-container a:hover,
+html[data-mcdev-enabled="true"] .score-container a:hover {
+  color: var(--mcdev-link-hover) !important;
+}
+
+/* 月度能力贡献榜：月份徽章随主题色、清除前三名黑底行与榜单白底白字/原站绿分数 */
+html[data-mcdev-enabled="true"] .contribute-container .edit-head .header-time {
+  background-image: none !important;
+  background-color: var(--mcdev-primary) !important;
+  color: var(--mcdev-text-on-primary) !important;
+  border-radius: var(--mcdev-radius-sm) !important;
+  padding: 0 14px !important;
+  font-weight: 700 !important;
+}
+
+html[data-mcdev-enabled="true"] .contribute-container .el-table__body .el-table__row,
+html[data-mcdev-enabled="true"] .contribute-container .el-table__body .el-table__row > td {
+  background-image: none !important;
+  background-color: var(--mcdev-table-row-bg) !important;
+}
+
+html[data-mcdev-enabled="true"] .contribute-container .el-table__body .el-table__row:nth-child(even),
+html[data-mcdev-enabled="true"] .contribute-container .el-table__body .el-table__row:nth-child(even) > td {
+  background-color: var(--mcdev-table-row-alt-bg) !important;
+}
+
+html[data-mcdev-enabled="true"] .contribute-container .el-table__body .el-table__row:hover > td {
+  background-color: var(--mcdev-table-row-hover-bg) !important;
+}
+
+html[data-mcdev-enabled="true"] .contribute-container .el-table .table-text,
+html[data-mcdev-enabled="true"] .contribute-container .el-table .table-text.details,
+html[data-mcdev-enabled="true"] .contribute-container .el-table .table-text.ranks {
+  color: var(--mcdev-text-primary) !important;
+}
+
+/* 前三名红/黄/蓝皇冠图标上的白色名次数字保持醒目白色 */
+html[data-mcdev-enabled="true"] .contribute-container .el-table .table-text.ranks.top-1,
+html[data-mcdev-enabled="true"] .contribute-container .el-table .table-text.ranks.top-2,
+html[data-mcdev-enabled="true"] .contribute-container .el-table .table-text.ranks.top-3 {
+  color: #ffffff !important;
+}
+
+html[data-mcdev-enabled="true"] .contribute-container .el-table .table-text.scores {
+  color: var(--mcdev-link) !important;
+  font-weight: 700 !important;
+}
+
+/* 信用分「信用极好」状态徽章 */
+html[data-mcdev-enabled="true"] .score-container .scoreStatus.great {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* 协作成员管理：卡片化容器、消除搜索框原站深灰双层框、防止右侧「删除」按钮裁切 */
+html[data-mcdev-enabled="true"] .members {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  padding: 20px 24px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .members,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .members,
+html[data-mcdev-enabled="true"][data-mcdev-family="custom"] .members {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .members .has-hr {
+  border-bottom-color: var(--mcdev-border-hairline) !important;
+}
+
+html[data-mcdev-enabled="true"] .members .search-input.el-input-group {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-mcdev-enabled="true"] .members .search-input .el-input__inner {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .members .search-input .el-input-group__append {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-left: none !important;
+}
+
+html[data-mcdev-enabled="true"] .members .el-table__header,
+html[data-mcdev-enabled="true"] .members .el-table__body {
+  width: 100% !important;
+}
+
+html[data-mcdev-enabled="true"] .members .el-table .cell {
+  overflow: visible !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+/* 手机端账号管理：单行水平对齐，避免标签列过窄导致两字折行或字段落行 */
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .body .userContent {
+  padding: 16px 14px !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .body .userContent .el-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .body .userContent .el-row::before,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .body .userContent .el-row::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .body .userContent .el-row > [class*="el-col-"]:first-child {
+  flex: 0 0 108px !important;
+  width: 108px !important;
+  float: none !important;
+  text-align: right !important;
+  white-space: normal !important;
+  line-height: 1.5 !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .body .userContent .el-row > [class*="el-col-"]:not(:first-child) {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  float: none !important;
+  word-break: break-word !important;
+}
+
+html[data-mcdev-enabled="true"] .body .userContent .userinfo-box {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-dialog-shadow) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. 作品活动 / 推广位日历 / 秒杀 / 保证金
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .app-main > div > .header,
+html[data-mcdev-enabled="true"] .app-main .title:not(.el-dialog__title) {
+  background-image: none !important;
+  background-color: var(--mcdev-table-header-bg) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-bottom: 1px solid var(--mcdev-table-border) !important;
+  border-radius: var(--mcdev-radius-lg) var(--mcdev-radius-lg) 0 0 !important;
+  font-weight: 700 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .app-main > div > .header,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .app-main .title:not(.el-dialog__title),
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .app-main > div > .header,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .app-main .title:not(.el-dialog__title) {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .app-main > div > .main,
+html[data-mcdev-enabled="true"] .calendar,
+html[data-mcdev-enabled="true"] .box-deposit {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  box-sizing: border-box !important;
+}
+
+/* 上架与资源管理 / 玩家反馈 / 收益管理等列表主卡片：补充舒展内边距，避免公告文字与工具栏按钮贴边 */
+html[data-mcdev-enabled="true"] .app-main > div:not(.list):not(.works-list):not(.listView) > .main {
+  padding: 18px 20px 22px !important;
+}
+
+/* 修复原站 .work-container 与 .main 写死 height: 100% 导致加载空态时卡片向下溢出叠穿页脚 .footer */
+html[data-mcdev-enabled="true"] .app-main > .work-container,
+html[data-mcdev-enabled="true"] .app-main > .work-container > .main {
+  height: auto !important;
+}
+
+/* 异步路由与 /users/me 鉴权等待期间的零侵入拟真骨架屏（一旦 Vue 挂载子元素立即 0ms 自动卸载） */
+@keyframes mcdev-skeleton-breathe {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+html[data-mcdev-enabled="true"] .app-main > .work-container > .main:not(:has(*)),
+html[data-mcdev-enabled="true"] .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*)) {
+  position: relative !important;
+  min-height: 460px !important;
+  overflow: hidden !important;
+  --mcdev-skel-bar: rgba(15, 23, 42, 0.085);
+  --mcdev-skel-soft: rgba(15, 23, 42, 0.048);
+  --mcdev-skel-line: rgba(15, 23, 42, 0.06);
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .app-main > .work-container > .main:not(:has(*)),
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*)) {
+  --mcdev-skel-bar: rgba(255, 255, 255, 0.1);
+  --mcdev-skel-soft: rgba(255, 255, 255, 0.055);
+  --mcdev-skel-line: rgba(255, 255, 255, 0.07);
+}
+
+/* 骨架屏结构层：模拟顶部说明条 + 筛选工具栏 + 表头 + 5 行列表数据 */
+html[data-mcdev-enabled="true"] .app-main > .work-container > .main:not(:has(*))::before,
+html[data-mcdev-enabled="true"] .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*))::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 20px 22px 22px !important;
+  border-radius: var(--mcdev-radius-sm) !important;
+  pointer-events: none !important;
+  background-repeat: no-repeat !important;
+  background-image:
+    /* 顶部公告提示短条 */
+    linear-gradient(var(--mcdev-skel-soft), var(--mcdev-skel-soft)),
+    /* 筛选栏：输入框 1 / 输入框 2 / 搜索按钮 / 主操作按钮 */
+    linear-gradient(var(--mcdev-skel-bar), var(--mcdev-skel-bar)),
+    linear-gradient(var(--mcdev-skel-bar), var(--mcdev-skel-bar)),
+    linear-gradient(var(--mcdev-skel-soft), var(--mcdev-skel-soft)),
+    linear-gradient(var(--mcdev-primary-soft), var(--mcdev-primary-soft)),
+    /* 表头条 */
+    linear-gradient(var(--mcdev-skel-bar), var(--mcdev-skel-bar)),
+    /* 5 行表格内容骨架 + 细分割线 */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 14px,
+      var(--mcdev-skel-soft) 14px,
+      var(--mcdev-skel-soft) 36px,
+      transparent 36px,
+      transparent 53px,
+      var(--mcdev-skel-line) 53px,
+      var(--mcdev-skel-line) 54px
+    ) !important;
+  background-size:
+    420px 16px,
+    232px 36px,
+    192px 36px,
+    92px 36px,
+    126px 36px,
+    100% 40px,
+    100% 270px !important;
+  background-position:
+    0 2px,
+    0 34px,
+    246px 34px,
+    452px 34px,
+    100% 34px,
+    0 92px,
+    0 136px !important;
+  animation: mcdev-skeleton-breathe 1.5s ease-in-out infinite !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .app-main > .work-container > .main:not(:has(*))::before,
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*))::before {
+  background-size:
+    72% 14px,
+    56% 34px,
+    0 0,
+    0 0,
+    36% 34px,
+    100% 36px,
+    100% 216px !important;
+  background-position:
+    0 2px,
+    0 30px,
+    0 0,
+    0 0,
+    100% 30px,
+    0 82px,
+    0 124px !important;
+}
+
+/* 居中柔和加载状态浮标：明确告知正在拉取数据，消除“白屏卡死”错觉 */
+html[data-mcdev-enabled="true"] .app-main > .work-container > .main:not(:has(*))::after,
+html[data-mcdev-enabled="true"] .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*))::after {
+  content: "正在加载资源数据，请稍候…" !important;
+  position: absolute !important;
+  top: 54% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 10px 18px 10px 40px !important;
+  background-color: var(--mcdev-bg-surface) !important;
+  background-repeat: no-repeat !important;
+  background-position: 14px center !important;
+  background-size: 16px 16px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='9' stroke='%238896a6' stroke-opacity='0.28' stroke-width='3'/%3E%3Cpath d='M21 12a9 9 0 0 0-9-9' stroke='%236b7c93' stroke-width='3' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='0.85s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") !important;
+  color: var(--mcdev-text-secondary) !important;
+  border: var(--mcdev-border-width) solid var(--mcdev-border-subtle) !important;
+  border-left: 3px solid var(--mcdev-primary) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .app-main > .work-container > .main:not(:has(*))::after,
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*))::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='9' stroke='%23ffffff' stroke-opacity='0.2' stroke-width='3'/%3E%3Cpath d='M21 12a9 9 0 0 0-9-9' stroke='%23e2e8f0' stroke-width='3' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 12 12' to='360 12 12' dur='0.85s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E") !important;
+}
+
+/* OreUI 1:1 还原官方 Spinner（8 帧离散像素白环）+ 标准像素黑框斜角浮层卡片，移除现代左侧彩条 */
+html[data-mcdev-enabled="true"][data-mcdev-family="oreui"] .app-main > .work-container > .main:not(:has(*))::after,
+html[data-mcdev-enabled="true"][data-mcdev-family="oreui"] .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*))::after {
+  padding: 12px 20px 12px 44px !important;
+  background-color: #48494a !important;
+  background-position: 16px center !important;
+  background-size: 16px 16px !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%20fill%3D%22%23ffffff%22%3E%3Cpath%20d%3D%22M2%200h1v1h-1zM3%200h1v1h-1zM4%200h1v1h-1zM5%200h1v1h-1zM6%201h1v1h-1zM7%202h1v1h-1zM7%203h1v1h-1zM7%204h1v1h-1zM7%205h1v1h-1z%22%20opacity%3D%221%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%221%3B0%3B0%3B0%3B0%3B0%3B0%3B0%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M5%200h1v1h-1zM6%201h1v1h-1zM7%202h1v1h-1zM7%203h1v1h-1zM7%204h1v1h-1zM7%205h1v1h-1zM6%206h1v1h-1zM5%207h1v1h-1zM4%207h1v1h-1z%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B1%3B0%3B0%3B0%3B0%3B0%3B0%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%202h1v1h-1zM7%203h1v1h-1zM7%204h1v1h-1zM7%205h1v1h-1zM6%206h1v1h-1zM5%207h1v1h-1zM4%207h1v1h-1zM3%207h1v1h-1zM2%207h1v1h-1z%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B0%3B1%3B0%3B0%3B0%3B0%3B0%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%205h1v1h-1zM6%206h1v1h-1zM5%207h1v1h-1zM4%207h1v1h-1zM3%207h1v1h-1zM2%207h1v1h-1zM1%206h1v1h-1zM0%205h1v1h-1zM0%204h1v1h-1z%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B0%3B0%3B1%3B0%3B0%3B0%3B0%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M5%207h1v1h-1zM4%207h1v1h-1zM3%207h1v1h-1zM2%207h1v1h-1zM1%206h1v1h-1zM0%205h1v1h-1zM0%204h1v1h-1zM0%203h1v1h-1zM0%202h1v1h-1z%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B0%3B0%3B0%3B1%3B0%3B0%3B0%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%207h1v1h-1zM1%206h1v1h-1zM0%205h1v1h-1zM0%204h1v1h-1zM0%203h1v1h-1zM0%202h1v1h-1zM1%201h1v1h-1zM2%200h1v1h-1zM3%200h1v1h-1z%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B0%3B0%3B0%3B0%3B1%3B0%3B0%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M0%205h1v1h-1zM0%204h1v1h-1zM0%203h1v1h-1zM0%202h1v1h-1zM1%201h1v1h-1zM2%200h1v1h-1zM3%200h1v1h-1zM4%200h1v1h-1zM5%200h1v1h-1z%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B0%3B0%3B0%3B0%3B0%3B1%3B0%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M0%202h1v1h-1zM1%201h1v1h-1zM2%200h1v1h-1zM3%200h1v1h-1zM4%200h1v1h-1zM5%200h1v1h-1zM6%201h1v1h-1zM7%202h1v1h-1zM7%203h1v1h-1z%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B0%3B0%3B0%3B0%3B0%3B0%3B1%22%20dur%3D%220.8s%22%20calcMode%3D%22discrete%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3C%2Fsvg%3E") !important;
+  image-rendering: pixelated !important;
+  border: 2px solid #1e1e1f !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45) !important;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.16), inset -2px -2px 0 rgba(0, 0, 0, 0.28), 0 4px 0 #1e1e1f !important;
+}
+
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .app-main > .work-container > .main:not(:has(*)),
+html[data-mcdev-enabled="true"] .app-wrapper.mobile .app-main > div:not(.list):not(.works-list):not(.listView) > .main:not(:has(*)) {
+  min-height: 360px !important;
+}
+
+/* 列表卡片顶部公告说明文字与下方筛选栏保持清晰呼吸间距 */
+html[data-mcdev-enabled="true"] .app-main > div > .main .autoTableStyle > .link,
+html[data-mcdev-enabled="true"] .app-main > div > .main .autoTableStyle > p {
+  margin: 0 0 12px !important;
+  line-height: 1.75 !important;
+}
+
+html[data-mcdev-enabled="true"] .app-main > div > .main .autoTableStyle > .link p {
+  margin: 0 0 4px !important;
+  line-height: 1.75 !important;
+}
+
+html[data-mcdev-enabled="true"] .app-main > div > .main .autoTableStyle > .link p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 消除收益管理顶区叠加外边距，保持统一顶距 */
+html[data-mcdev-enabled="true"] .app-main > div > .main > .cont-header {
+  margin-top: 0 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .app-main > div > .main,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .calendar,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .box-deposit,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .app-main > div > .main,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .calendar,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .box-deposit {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .app-main > div > .main ul > li,
+html[data-mcdev-enabled="true"] .app-main .main li {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .module_activity .title .activity_name,
+html[data-mcdev-enabled="true"] .module_activity .contents .text,
+html[data-mcdev-enabled="true"] .activity_detail .detail_main .title .activity_name {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .module_activity .title .time,
+html[data-mcdev-enabled="true"] .activity_detail .detail_main .title .datetime {
+  color: var(--mcdev-text-muted) !important;
+}
+
+/* 活动详情页（#/module_activity/:id）：整体卡片化、彻底移除 .edit-con .text 写死的 #3f3f3f 黑底与隐形白字 */
+html[data-mcdev-enabled="true"] .activity_detail .box-module,
+html[data-mcdev-enabled="true"] .activity_detail .moduleTabs,
+html[data-mcdev-enabled="true"] .activity_detail .module-table {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-card-shadow) !important;
+  padding-top: 0 !important;
+  margin-top: 18px !important;
+  overflow: hidden !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .activity_detail .box-module,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .activity_detail .moduleTabs,
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .activity_detail .module-table,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .activity_detail .box-module,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .activity_detail .moduleTabs,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .activity_detail .module-table {
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .activity_detail .edit-head {
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+}
+
+html[data-mcdev-enabled="true"] .activity_detail .detail_main .title {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  padding: 12px 20px !important;
+  margin-bottom: 12px !important;
+  background-color: var(--mcdev-table-header-bg) !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+}
+
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text,
+html[data-mcdev-enabled="true"] .box-module .edit-con .text,
+html[data-mcdev-enabled="true"] .moduleTabs .edit-con .text,
+html[data-mcdev-enabled="true"] .module-table .edit-con .text {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  line-height: 1.75 !important;
+}
+
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text p,
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text span,
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text div,
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text li,
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text strong,
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text font,
+html[data-mcdev-enabled="true"] .box-module .edit-con .text p,
+html[data-mcdev-enabled="true"] .moduleTabs .edit-con .text p {
+  background-color: transparent !important;
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text a {
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"] .activity_detail .edit-con .text a:hover {
+  color: var(--mcdev-link-hover) !important;
+  text-decoration: underline !important;
+}
+
+/* 活动详情页报名分组标签与表格容器间距适配 */
+html[data-mcdev-enabled="true"] .activity_detail .moduleTabs .el-tabs__item {
+  color: var(--mcdev-text-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"] .activity_detail .moduleTabs .el-tabs__item.is-active {
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"] .main .contents,
+html[data-mcdev-enabled="true"] .module_activity .contents,
+html[data-mcdev-enabled="true"] .app-main .contents {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html[data-mcdev-enabled="true"] .main .contents:hover,
+html[data-mcdev-enabled="true"] .module_activity .contents:hover {
+  background-color: var(--mcdev-bg-surface-hover) !important;
+  border-color: var(--mcdev-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .calendar-header {
+  background-color: var(--mcdev-table-header-bg) !important;
+  color: var(--mcdev-text-secondary) !important;
+  border-bottom: 1px solid var(--mcdev-table-border) !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .calendar-main {
+  border-bottom: 1px solid var(--mcdev-table-border) !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-detail .day,
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-handle .no-deep,
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-handle .handles {
+  background-color: var(--mcdev-table-row-bg) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-bottom: 1px solid var(--mcdev-table-border);
+  transition: background-color 0.12s ease;
+}
+
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-detail .day:hover {
+  background-color: var(--mcdev-table-row-hover-bg) !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-detail .deep,
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-handle .deep {
+  background-color: var(--mcdev-table-row-alt-bg) !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-detail .other {
+  color: var(--mcdev-text-disabled) !important;
+  opacity: 1 !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .calendar-main .calendar-handle {
+  border-right: none !important;
+  border-left: 1px solid var(--mcdev-table-border) !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .deposit,
+html[data-mcdev-enabled="true"] .box-deposit .text {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-secondary) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+}
+
+html[data-mcdev-enabled="true"] .box-deposit .text p,
+html[data-mcdev-enabled="true"] .box-deposit .depositAmount p,
+html[data-mcdev-enabled="true"] .box-deposit .depositTip {
+  color: var(--mcdev-text-secondary) !important;
+  opacity: 1 !important;
+}
+
+html[data-mcdev-enabled="true"] .box-deposit .depositAmount .money {
+  color: var(--mcdev-link) !important;
+}
+
+html[data-mcdev-enabled="true"] .calendar .tip,
+html[data-mcdev-enabled="true"] .calendar .tip span {
+  color: var(--mcdev-text-secondary) !important;
+  opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. 系统消息（邮箱） & 问题与反馈中心 & 协议弹窗
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .mail-main,
+html[data-mcdev-enabled="true"] .mail-container .mail-main {
+  color: var(--mcdev-text-primary) !important;
+  background-color: var(--mcdev-bg-surface) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-tab,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-tab .mail-sort {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-tab {
+  gap: 12px !important;
+  align-items: center !important;
+  margin-bottom: 10px !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab {
+  min-width: 72px !important;
+  height: 34px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+}
+
+/* [OreUI] 邮箱分类标签同步还原官方 core/Toggles 样式 */
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .mail-main .mail-box .mail-header .mail-tab .mail-sort {
+  gap: 0 !important;
+  align-items: flex-end !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab {
+  position: relative !important;
+  height: 36px !important;
+  padding: 0 12px 4px !important;
+  margin-left: -2px !important;
+  border-radius: 0 !important;
+  background-color: #d0d1d4 !important;
+  color: #1e1e1f !important;
+  border: 2px solid #1e1e1f !important;
+  box-shadow: inset 0 -4px 0 #58585a, inset 2px 2px 0 rgba(255, 255, 255, 0.65), inset -2px 0 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab:first-child {
+  margin-left: 0 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab:not([aria-selected="true"]):hover {
+  background-color: #b1b2b5 !important;
+  color: #1e1e1f !important;
+  box-shadow: inset 0 -4px 0 #58585a, inset 2px 2px 0 rgba(255, 255, 255, 0.22), inset -2px 0 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab[aria-selected="true"] {
+  height: 32px !important;
+  margin-top: 4px !important;
+  padding: 0 12px !important;
+  background-color: #3c8527 !important;
+  color: #ffffff !important;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.2), inset -2px -2px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab[aria-selected="true"]::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 24px !important;
+  height: 2px !important;
+  background-color: #ffffff !important;
+}
+
+/* [简白 / 暗黑 / 木纹] 邮箱分类标签各自同步对应主题风格 */
+html[data-mcdev-enabled="true"][data-mcdev-theme="snow"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab {
+  border-radius: 999px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="cool-dark"] .mail-main .mail-box .mail-header .mail-tab .mail-sort {
+  gap: 2px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="cool-dark"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab {
+  border-radius: 3px 3px 0 0 !important;
+  background-color: #2d2d2d !important;
+  border-color: #363636 !important;
+  color: #a6a6a6 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="cool-dark"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab[aria-selected="true"] {
+  background-color: #252526 !important;
+  color: #ffffff !important;
+  border-color: #3c3c3c !important;
+  border-top: 2px solid var(--mcdev-nav-indicator) !important;
+  box-shadow: none !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="warm-wood"] .mail-main .mail-box .mail-header .mail-tab .mail-sort .MC_Tabs_tablist_tab {
+  border-radius: 12px !important;
+}
+
+/* 邮箱操作栏：舒展内边距、清晰按钮高度与禁用态高对比字色 */
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate {
+  padding: 8px 12px !important;
+  gap: 10px !important;
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  margin-bottom: 10px !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate .MC_Button_Primary {
+  min-height: 30px !important;
+  padding: 4px 12px calc(4px + var(--mcdev-btn-bottom-pad)) !important;
+  font-size: 13px !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate .disable-class,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate .disable-class > .MC_Button_Primary,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate .disable-class > .MC_Button_Primary *,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate .is-disabled span {
+  color: var(--mcdev-disabled-text) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate .disable-class > .MC_Button_Primary {
+  background: var(--mcdev-disabled-bg) !important;
+  border-color: var(--mcdev-disabled-border) !important;
+  box-shadow: var(--mcdev-disabled-shadow) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-detail,
+html[data-mcdev-enabled="true"] .mail-main .empty-information,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .empty-img-box,
+html[data-mcdev-enabled="true"] .mail-container .mail-main .mail-cont .mail-list,
+html[data-mcdev-enabled="true"] .mail-container .mail-main .mail-cont .mail-list .section-title,
+html[data-mcdev-enabled="true"] .mail-detail,
+html[data-mcdev-enabled="true"] .empty-img-box,
+html[data-mcdev-enabled="true"] .empty-information {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-detail,
+html[data-mcdev-enabled="true"] .mail-detail {
+  border: 1px solid var(--mcdev-border-subtle) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list .section-title {
+  background-color: var(--mcdev-table-header-bg) !important;
+  color: var(--mcdev-text-secondary) !important;
+  border-bottom: 1px solid var(--mcdev-border-subtle) !important;
+  padding: 0 12px !important;
+  font-size: 13.5px !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list li {
+  border-bottom: 1px solid var(--mcdev-border-hairline) !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 0 !important;
+  color: var(--mcdev-text-primary) !important;
+  padding: 10px 12px !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list li:hover {
+  background-color: var(--mcdev-bg-surface-hover) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list li.on,
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list li.selected {
+  background-color: var(--mcdev-primary-soft) !important;
+  border-left: 3px solid var(--mcdev-primary) !important;
+  border-top: none !important;
+  border-right: none !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-cont .mail-list li p,
+html[data-mcdev-enabled="true"] .mail-detail .detail-sub,
+html[data-mcdev-enabled="true"] .el-drawer .mail-container li p,
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .time,
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .date,
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .mail-time,
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .sub-title {
+  color: var(--mcdev-text-muted) !important;
+}
+
+/* 手机端底部抽屉「系统消息」分类页签与列表全面适配四套主题 */
+html[data-mcdev-enabled="true"] .el-drawer .mail-container {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  padding: 12px 14px 16px !important;
+}
+
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .mail-tab {
+  background: transparent !important;
+  justify-content: flex-start !important;
+  overflow-x: auto !important;
+  padding: 2px 0 8px !important;
+  margin-bottom: 8px !important;
+  scrollbar-width: none !important;
+}
+
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .mail-tab::-webkit-scrollbar {
+  display: none !important;
+}
+
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_container {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+}
+
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_tab {
+  min-width: auto !important;
+  width: auto !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="snow"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_tab {
+  border-radius: 999px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="warm-wood"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_tab {
+  border-radius: 10px !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_container {
+  gap: 0 !important;
+  align-items: flex-end !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_tab {
+  position: relative !important;
+  height: 34px !important;
+  padding: 0 11px 4px !important;
+  margin-left: -2px !important;
+  border-radius: 0 !important;
+  background-color: #d0d1d4 !important;
+  color: #1e1e1f !important;
+  border: 2px solid #1e1e1f !important;
+  box-shadow: inset 0 -4px 0 #58585a, inset 2px 2px 0 rgba(255, 255, 255, 0.65), inset -2px 0 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_tab:first-child {
+  margin-left: 0 !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_tab[aria-selected="true"] {
+  height: 30px !important;
+  margin-top: 4px !important;
+  padding: 0 11px !important;
+  background-color: #3c8527 !important;
+  color: #ffffff !important;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.2), inset -2px -2px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .el-drawer .mail-container .mail-tab .MC_Tabs_tablist_tab[aria-selected="true"]::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 20px !important;
+  height: 2px !important;
+  background-color: #ffffff !important;
+}
+
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .mail-list,
+html[data-mcdev-enabled="true"] .el-drawer .mail-container .mail-list li {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-detail .detail-cont {
+  padding: 16px 20px !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-detail .paragraphs {
+  border-top: 1px solid var(--mcdev-border-hairline) !important;
+  color: var(--mcdev-text-primary) !important;
+  line-height: 1.7 !important;
+}
+
+/* 邮件详情右上角「删除」按钮重绘为清晰易点击的危操作按钮 */
+html[data-mcdev-enabled="true"] .mail-detail .del,
+html[data-mcdev-enabled="true"] .mail-detail .detail-sub.del {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 10px !important;
+  border-radius: var(--mcdev-radius-sm) !important;
+  border: 1px solid transparent !important;
+  color: var(--mcdev-text-secondary) !important;
+  cursor: pointer !important;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-detail .del:hover,
+html[data-mcdev-enabled="true"] .mail-detail .detail-sub.del:hover {
+  background-color: rgba(202, 54, 54, 0.12) !important;
+  border-color: rgba(202, 54, 54, 0.35) !important;
+  color: var(--mcdev-danger-text) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] .mail-detail .del:hover,
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] .mail-detail .detail-sub.del:hover {
+  color: #c83222 !important;
+}
+
+html[data-mcdev-enabled="true"] .mail-main .mail-box .mail-header .mail-operate .mark-btn {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .icon_select {
+  border-color: var(--mcdev-border-strong) !important;
+  border-radius: 3px !important;
+  background-color: var(--mcdev-input-bg) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] .icon_select {
+  border-radius: 0 !important;
+}
+
+html[data-mcdev-enabled="true"] .icon_select i {
+  background-color: var(--mcdev-primary) !important;
+  border-radius: 1px !important;
+}
+
+/* 暗色主题下邮箱详情删除垃圾桶图标统一柔和浅白，避免暗橙发糊 */
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .mail-detail .del i,
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .mail-detail .icon_delete {
+  filter: brightness(0) invert(1) opacity(0.72) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .mail-detail .del:hover i,
+html[data-mcdev-enabled="true"][data-mcdev-scheme="dark"] .mail-detail .del:hover .icon_delete {
+  filter: brightness(0) saturate(100%) invert(58%) sepia(55%) saturate(1650%) hue-rotate(322deg) brightness(102%) contrast(96%) !important;
+}
+
+/* 修复问题与反馈中心弹窗顶部搜索框在浅色主题下为纯黑条的问题 */
+html[data-mcdev-enabled="true"] .newSearch-box .MC_SearchBoxB_form-container,
+html[data-mcdev-enabled="true"] #issue-search .MC_SearchBoxB_form-container {
+  background-color: var(--mcdev-input-bg) !important;
+  border: var(--mcdev-border-width) solid var(--mcdev-input-border) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  box-shadow: var(--mcdev-input-shadow) !important;
+}
+
+html[data-mcdev-enabled="true"] .newSearch-box .MC_SearchBoxB_input,
+html[data-mcdev-enabled="true"] #issue-search .MC_SearchBoxB_input {
+  background-color: transparent !important;
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .newSearch-box .MC_SearchBoxB_input::placeholder,
+html[data-mcdev-enabled="true"] #issue-search .MC_SearchBoxB_input::placeholder {
+  color: var(--mcdev-placeholder) !important;
+}
+
+html[data-mcdev-enabled="true"] .newSearch-box .new-up,
+html[data-mcdev-enabled="true"] .newSearch-box .new-down,
+html[data-mcdev-enabled="true"] .newSearch-box .newSearch-result {
+  color: var(--mcdev-text-secondary) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] .newSearch-box .MC_SearchBoxB_form-container::before,
+html[data-mcdev-enabled="true"][data-mcdev-scheme="light"] #issue-search .MC_SearchBoxB_form-container::before {
+  filter: brightness(0) opacity(0.65) !important;
+}
+
+html[data-mcdev-enabled="true"] .issue-center .issues-item-content,
+html[data-mcdev-enabled="true"] .thirdContent,
+html[data-mcdev-enabled="true"] .agreement-box,
+html[data-mcdev-enabled="true"] .agreement-cont {
+  background-color: var(--mcdev-bg-surface-sunken) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-color: var(--mcdev-border-subtle) !important;
+}
+
+html[data-mcdev-enabled="true"] .issue-center .activeItem,
+html[data-mcdev-enabled="true"] .issue-center .issues-item-content:hover {
+  background-color: var(--mcdev-bg-surface-hover) !important;
+}
+
+html[data-mcdev-enabled="true"] .issue-center .el-collapse .el-collapse-item .el-collapse-item__header .collapse-title .issues-title,
+html[data-mcdev-enabled="true"] .issue-center .el-collapse .el-collapse-item .el-collapse-item__header .icon-right {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .prompt .prompt-box,
+html[data-mcdev-enabled="true"] .modal-wrap .modal-box {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-border-width) solid var(--mcdev-border-strong) !important;
+  box-shadow: var(--mcdev-dialog-shadow) !important;
+}
+
+html[data-mcdev-enabled="true"] .box-header {
+  background-color: var(--mcdev-bg-header) !important;
+  color: var(--mcdev-header-text) !important;
+  border-bottom: var(--mcdev-border-width) solid var(--mcdev-border-strong) !important;
+}
+
+html[data-mcdev-enabled="true"][data-mcdev-family="minimal"] .box-header,
+html[data-mcdev-enabled="true"][data-mcdev-family="wood"] .box-header {
+  background-color: var(--mcdev-table-header-bg) !important;
+  color: var(--mcdev-text-primary) !important;
+  border-bottom-color: var(--mcdev-border-subtle) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. 登录页（#/login/）
+   -------------------------------------------------------------------------- */
+html[data-mcdev-enabled="true"] .checking,
+html[data-mcdev-enabled="true"] .wrap .login {
+  background-color: var(--mcdev-bg-surface) !important;
+  color: var(--mcdev-text-primary) !important;
+  border: var(--mcdev-card-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-lg) !important;
+  box-shadow: var(--mcdev-dialog-shadow) !important;
+}
+
+html[data-mcdev-enabled="true"] .checking iframe,
+html[data-mcdev-enabled="true"] .wrap .login iframe {
+  color-scheme: normal !important;
+  background-color: transparent !important;
+}
+
+html[data-mcdev-enabled="true"] .footer.login-footer {
+  border-top: none !important;
+  color: #e6e8eb !important;
+}
+
+html[data-mcdev-enabled="true"] .footer.login-footer .icp,
+html[data-mcdev-enabled="true"] .footer.login-footer .underage {
+  color: #f0f2f5 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+html[data-mcdev-enabled="true"] .checking h2,
+html[data-mcdev-enabled="true"] .wrap .login h2 {
+  color: var(--mcdev-text-primary) !important;
+}
+
+html[data-mcdev-enabled="true"] .wrap .login .login_oversea .content_oversea .sub_btn .u-loginbtn {
+  background: var(--mcdev-primary) !important;
+  color: var(--mcdev-text-on-primary) !important;
+  border: var(--mcdev-border-width) solid var(--mcdev-border-strong) !important;
+  border-radius: var(--mcdev-radius-md) !important;
+  box-shadow: var(--mcdev-btn-primary-shadow) !important;
+  font-weight: 700 !important;
+}
+
+html[data-mcdev-enabled="true"] .wrap .login .login_oversea .content_oversea .sub_btn .u-loginbtn:hover {
+  background: var(--mcdev-primary-hover) !important;
+  box-shadow: var(--mcdev-btn-primary-hover-shadow) !important;
+}
+
+html[data-mcdev-enabled="true"] .wrap .login .login_oversea .content_oversea .sub_btn .u-loginbtn::before,
+html[data-mcdev-enabled="true"] .wrap .login .login_oversea .content_oversea .sub_btn .u-loginbtn::after {
+  display: none !important;
+}
+
+/* 全局兜底：严格尊重 Vue v-show="false" 等行内隐藏状态，避免任何组件规则强行显形 */
+html[data-mcdev-enabled="true"] [style*="display: none"],
+html[data-mcdev-enabled="true"] [style*="display:none"] {
+  display: none !important;
+}

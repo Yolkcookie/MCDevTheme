@@ -1,0 +1,22 @@
+# 本地工具配置与潜在凭据/缓存（严禁提交）
+.mcdev.json
+.env
+.env.*
+cookies.txt
+cookies.json
+*.cookie
+*sess*
+*.local.json
+
+# 依赖与构建临时文件
+node_modules/
+dist/.store-stage/
+dist/MCDevTheme-edge-store-*.zip
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

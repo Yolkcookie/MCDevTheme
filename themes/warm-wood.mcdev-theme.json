@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "warm-wood",
+  "name": "居家木纹",
+  "shortName": "居家木纹",
+  "version": "1.0.0",
+  "author": "MCDevTheme Official",
+  "description": "手绘卡通横向木纹侧栏与简约轻凹槽选定，搭配干净暖奶油纯色画布与柔和扁平纯色按键。",
+  "scheme": "light",
+  "family": "wood",
+  "preview": {
+    "header": "#fcf8f0",
+    "sidebar": "#e6cda6",
+    "canvas": "#f6f0e4",
+    "card": "#fffdf9",
+    "border": "#dfd0b8",
+    "accent": "#9a6338",
+    "text": "#3d2a1b"
+  },
+  "palette": {
+    "primary": "#945d32",
+    "primaryHover": "#7f4e28",
+    "primaryActive": "#6b401f",
+    "canvas": "#f6f0e4",
+    "surface": "#fffdf9",
+    "header": "#fcf8f0",
+    "sidebar": "#e8cfa8",
+    "text": "#3d2a1b"
+  },
+  "tokens": {
+    "--mcdev-bg-canvas": "#f6f0e4",
+    "--mcdev-bg-sidebar": "#e8cfa8",
+    "--mcdev-bg-header": "#fcf8f0",
+    "--mcdev-bg-surface": "#fffdf9",
+    "--mcdev-primary": "#945d32",
+    "--mcdev-text-primary": "#3d2a1b",
+    "--mcdev-link": "#8c552b"
+  }
+}

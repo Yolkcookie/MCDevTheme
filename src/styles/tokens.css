@@ -1,0 +1,626 @@
+/* ==========================================================================
+   我的世界开发者平台 · 四套独立设计语言令牌
+   1. OreUI    (family=oreui)   : Bedrock 官方像素立体风
+   2. 简白     (family=minimal) : 现代极简 SaaS 轻盈几何胶囊风
+   3. 暗黑     (family=minimal) : VS Code Dark Modern 中性炭黑工程风
+   4. 木纹     (family=wood)    : 手绘卡通横向木纹慵懒家居风
+   ========================================================================== */
+
+/* 1. OreUI（官方 Bedrock 标准风格） */
+html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] {
+  color-scheme: dark;
+
+  --mcdev-bg-canvas: #313233;
+  --mcdev-bg-canvas-image: none;
+  --mcdev-bg-sidebar: #313233;
+  --mcdev-bg-sidebar-image: none;
+  --mcdev-bg-header: #e6e8eb;
+  --mcdev-bg-header-image: none;
+  --mcdev-bg-surface: #48494a;
+  --mcdev-bg-surface-image: none;
+  --mcdev-bg-surface-alt: #3c3d3e;
+  --mcdev-bg-surface-hover: #58585a;
+  --mcdev-bg-surface-sunken: #313233;
+  --mcdev-bg-surface-deep: #242425;
+  --mcdev-bg-overlay: rgba(0, 0, 0, 0.72);
+  --mcdev-loading-bg: rgba(30, 30, 31, 0.62);
+
+  --mcdev-header-text: #1e1e1f;
+  --mcdev-header-text-muted: #58585a;
+  --mcdev-header-shadow: inset 0 2px 0 #ffffff, inset 0 -4px 0 #b1b2b5;
+
+  --mcdev-text-primary: #ffffff;
+  --mcdev-text-secondary: #e6e8eb;
+  --mcdev-text-muted: #b1b2b5;
+  --mcdev-text-disabled: #b1b2b5;
+  --mcdev-text-on-primary: #ffffff;
+  --mcdev-text-on-secondary: #1e1e1f;
+
+  --mcdev-border-strong: #1e1e1f;
+  --mcdev-border-subtle: #313233;
+  --mcdev-border-hairline: rgba(255, 255, 255, 0.14);
+  --mcdev-border-width: 2px;
+  --mcdev-card-border-width: 2px;
+  --mcdev-focus-ring: #ffffff;
+  --mcdev-sort-caret: #9fa1a6;
+
+  --mcdev-primary: #3c8527;
+  --mcdev-primary-hover: #2a641c;
+  --mcdev-primary-active: #1d4d13;
+  --mcdev-primary-shadow: #1d4d13;
+  --mcdev-primary-tint: #6cc349;
+  --mcdev-primary-soft: rgba(108, 195, 73, 0.2);
+  --mcdev-link: #86d562;
+  --mcdev-link-hover: #a9e88c;
+
+  --mcdev-secondary-bg: #d0d1d4;
+  --mcdev-secondary-hover: #b1b2b5;
+  --mcdev-secondary-active: #b1b2b5;
+  --mcdev-secondary-shadow: #58585a;
+  --mcdev-secondary-border: #1e1e1f;
+
+  /* 实心石块禁用态，保证高对比度易读 */
+  --mcdev-disabled-bg: #a4a6ab;
+  --mcdev-disabled-border: #58585a;
+  --mcdev-disabled-text: #2e2f30;
+  --mcdev-disabled-shadow: inset 0 -3px 0 #7a7c80;
+
+  --mcdev-danger: #ca3636;
+  --mcdev-danger-hover: #b52525;
+  --mcdev-danger-active: #8a1818;
+  --mcdev-danger-shadow: #8a1818;
+  --mcdev-danger-text: #ff8a80;
+  --mcdev-warning: #d3791f;
+  --mcdev-warning-text: #ffe866;
+  --mcdev-info: #2e6be5;
+  --mcdev-info-text: #8cb3ff;
+  --mcdev-success-text: #a0e081;
+
+  --mcdev-input-bg: #313233;
+  --mcdev-input-hover-bg: #3b3c3e;
+  --mcdev-input-border: #1e1e1f;
+  --mcdev-input-hover-border: #1e1e1f;
+  --mcdev-input-focus-border: #ffffff;
+  --mcdev-input-shadow: inset 0 4px 0 rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --mcdev-input-hover-shadow: inset 0 4px 0 rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+  --mcdev-input-focus-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.5);
+  --mcdev-placeholder: #b1b2b5;
+
+  --mcdev-select-bg: #d0d1d4;
+  --mcdev-select-hover-bg: #b1b2b5;
+  --mcdev-select-focus-bg: #e6e8eb;
+  --mcdev-select-text: #1e1e1f;
+  --mcdev-select-placeholder: #48494a;
+  --mcdev-select-caret: #1e1e1f;
+  --mcdev-select-border: #1e1e1f;
+  --mcdev-select-shadow: inset 0 -4px 0 #58585a, inset 2px 2px 0 rgba(255, 255, 255, 0.6), inset -2px 0 0 rgba(255, 255, 255, 0.35);
+  --mcdev-select-hover-shadow: inset 0 -4px 0 #58585a, inset 2px 2px 0 rgba(255, 255, 255, 0.22), inset -2px 0 0 rgba(255, 255, 255, 0.14);
+  --mcdev-select-focus-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.16);
+  --mcdev-select-pad-bottom: 4px;
+
+  --mcdev-nav-item-bg: transparent;
+  --mcdev-nav-item-hover: #3e3f41;
+  --mcdev-nav-item-active-bg: #48494a;
+  --mcdev-nav-item-active-text: #ffffff;
+  --mcdev-nav-indicator: #6cc349;
+  --mcdev-switch-off-bg: #58585a;
+  --mcdev-tab-bg: #48494a;
+  --mcdev-tab-hover-bg: #58585a;
+  --mcdev-tab-active-bg: #313233;
+  --mcdev-tab-active-text: #ffffff;
+  --mcdev-tab-active-indicator: #ffffff;
+
+  --mcdev-table-header-bg: #3b3c3e;
+  --mcdev-table-header-image: none;
+  --mcdev-table-row-bg: #48494a;
+  --mcdev-table-row-alt-bg: #434445;
+  --mcdev-table-row-hover-bg: #58585a;
+  --mcdev-table-border: #313233;
+
+  --mcdev-radius-sm: 0px;
+  --mcdev-radius-md: 0px;
+  --mcdev-radius-lg: 0px;
+  --mcdev-specular-top: rgba(255, 255, 255, 0.16);
+  --mcdev-specular-bottom: rgba(0, 0, 0, 0.28);
+  --mcdev-card-shadow: inset 2px 2px 0 var(--mcdev-specular-top), inset -2px -2px 0 var(--mcdev-specular-bottom), 0 4px 0 #1e1e1f;
+  --mcdev-dialog-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+  --mcdev-btn-bottom-pad: 4px;
+  --mcdev-btn-press-pad: 2px;
+  --mcdev-btn-primary-shadow: inset 0 -4px 0 #1d4d13, inset 2px 2px 0 rgba(255, 255, 255, 0.22), inset -2px 0 0 rgba(255, 255, 255, 0.12);
+  --mcdev-btn-primary-hover-shadow: inset 0 -4px 0 #1d4d13, inset 2px 2px 0 rgba(255, 255, 255, 0.12), inset -2px 0 0 rgba(255, 255, 255, 0.06);
+  --mcdev-btn-primary-active-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.34), inset -2px -2px 0 rgba(255, 255, 255, 0.1);
+  --mcdev-btn-secondary-shadow: inset 0 -4px 0 #58585a, inset 2px 2px 0 rgba(255, 255, 255, 0.6), inset -2px 0 0 rgba(255, 255, 255, 0.35);
+  --mcdev-btn-secondary-hover-shadow: inset 0 -4px 0 #58585a, inset 2px 2px 0 rgba(255, 255, 255, 0.22), inset -2px 0 0 rgba(255, 255, 255, 0.14);
+  --mcdev-btn-secondary-active-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.24);
+  --mcdev-btn-danger-shadow: inset 0 -4px 0 #8a1818, inset 2px 2px 0 rgba(255, 255, 255, 0.22), inset -2px 0 0 rgba(255, 255, 255, 0.12);
+  --mcdev-btn-danger-hover-shadow: inset 0 -4px 0 #8a1818, inset 2px 2px 0 rgba(255, 255, 255, 0.12), inset -2px 0 0 rgba(255, 255, 255, 0.06);
+  --mcdev-btn-danger-active-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.34);
+  --mcdev-btn-neutral-shadow: inset 0 -3px 0 #2b2c2d, inset 2px 2px 0 rgba(255, 255, 255, 0.16), inset -2px 0 0 rgba(255, 255, 255, 0.08);
+  --mcdev-btn-neutral-hover-shadow: inset 0 -3px 0 #2b2c2d, inset 2px 2px 0 rgba(255, 255, 255, 0.1), inset -2px 0 0 rgba(255, 255, 255, 0.05);
+
+  --mcdev-scroll-track: #1e1e1f;
+  --mcdev-scroll-thumb: #d0d1d4;
+  --mcdev-scroll-thumb-hover: #ffffff;
+
+  --mc-core-off-black: #313233;
+  --mc-core-rich-black: #1e1e1f;
+  --mc-core-grey-6: #313233;
+  --mc-core-grey-5: #48494a;
+  --mc-core-grey-4: #58585a;
+  --mc-core-grey-3: #b1b2b5;
+  --mc-core-grey-2: #d0d1d4;
+  --mc-core-grey-1: #e6e8eb;
+  --mc-core-green-5: #3c8527;
+  --mc-core-green-6: #2a641c;
+  --mc-core-green-3: #6cc349;
+  --mc-core-green-2: #86d562;
+  --mc-default-focus: #ffffff;
+
+  --mcdev-font-sans: "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --mcdev-font-heading: "MinecraftTen", "MinecraftSeven-v2", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+}
+
+/* 2. 简白（现代极简轻盈几何风：冷雾画布 + 大圆角洁白卡片 + 胶囊标签） */
+html[data-mcdev-enabled="true"][data-mcdev-theme="snow"] {
+  color-scheme: light;
+
+  --mcdev-bg-canvas: #edf1f7;
+  --mcdev-bg-canvas-image: none;
+  --mcdev-bg-sidebar: #ffffff;
+  --mcdev-bg-sidebar-image: none;
+  --mcdev-bg-header: #ffffff;
+  --mcdev-bg-header-image: none;
+  --mcdev-bg-surface: #ffffff;
+  --mcdev-bg-surface-image: none;
+  --mcdev-bg-surface-alt: #f4f7fb;
+  --mcdev-bg-surface-hover: #eaf0f8;
+  --mcdev-bg-surface-sunken: #f3f6fa;
+  --mcdev-bg-surface-deep: #e2e8f2;
+  --mcdev-bg-overlay: rgba(15, 23, 42, 0.36);
+  --mcdev-loading-bg: rgba(255, 255, 255, 0.78);
+
+  --mcdev-header-text: #141c27;
+  --mcdev-header-text-muted: #5b697d;
+  --mcdev-header-shadow: 0 1px 0 #dce3ee, 0 4px 12px rgba(15, 23, 42, 0.04);
+
+  --mcdev-text-primary: #141c27;
+  --mcdev-text-secondary: #3c4b60;
+  --mcdev-text-muted: #4c5b70;
+  --mcdev-text-disabled: #556479;
+  --mcdev-text-on-primary: #ffffff;
+  --mcdev-text-on-secondary: #1e293b;
+
+  --mcdev-border-strong: #b6c3d5;
+  --mcdev-border-subtle: #d4deeb;
+  --mcdev-border-hairline: #e4ebf4;
+  --mcdev-border-width: 1px;
+  --mcdev-card-border-width: 1px;
+  --mcdev-focus-ring: rgba(74, 144, 226, 0.26);
+  --mcdev-sort-caret: #96a4b8;
+
+  --mcdev-primary: #4a90e2;
+  --mcdev-primary-hover: #357abd;
+  --mcdev-primary-active: #2a649e;
+  --mcdev-primary-shadow: transparent;
+  --mcdev-primary-tint: #4a90e2;
+  --mcdev-primary-soft: #eaf3fd;
+  --mcdev-link: #2f76c7;
+  --mcdev-link-hover: #1f5da3;
+  --mcdev-accent-shadow: rgba(74, 144, 226, 0.16);
+
+  --mcdev-secondary-bg: #f6f8fc;
+  --mcdev-secondary-hover: #e9eff7;
+  --mcdev-secondary-active: #dbe4f0;
+  --mcdev-secondary-shadow: transparent;
+  --mcdev-secondary-border: #c5d1e1;
+
+  --mcdev-disabled-bg: #edf1f7;
+  --mcdev-disabled-border: #cfd9e7;
+  --mcdev-disabled-text: #5b6b80;
+  --mcdev-disabled-shadow: none;
+
+  --mcdev-danger: #dc2626;
+  --mcdev-danger-hover: #b91c1c;
+  --mcdev-danger-active: #991b1b;
+  --mcdev-danger-shadow: transparent;
+  --mcdev-danger-text: #c81e1e;
+  --mcdev-warning: #d97706;
+  --mcdev-warning-text: #b45309;
+  --mcdev-info: #2563eb;
+  --mcdev-info-text: #1d4ed8;
+  --mcdev-success-text: #2f76c7;
+
+  --mcdev-input-bg: #ffffff;
+  --mcdev-input-hover-bg: #fafcfe;
+  --mcdev-input-border: #c2cedf;
+  --mcdev-input-hover-border: #8da0ba;
+  --mcdev-input-focus-border: #4a90e2;
+  --mcdev-input-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mcdev-input-hover-shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+  --mcdev-input-focus-shadow: 0 0 0 3px rgba(74, 144, 226, 0.16);
+  --mcdev-placeholder: #7a8a9e;
+
+  --mcdev-select-bg: #ffffff;
+  --mcdev-select-hover-bg: #f6f9fd;
+  --mcdev-select-focus-bg: #ffffff;
+  --mcdev-select-text: #141c27;
+  --mcdev-select-placeholder: #7a8a9e;
+  --mcdev-select-caret: #4b5b71;
+  --mcdev-select-border: #c2cedf;
+  --mcdev-select-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mcdev-select-hover-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --mcdev-select-focus-shadow: 0 0 0 3px rgba(74, 144, 226, 0.16);
+  --mcdev-select-pad-bottom: 0px;
+
+  --mcdev-nav-item-bg: transparent;
+  --mcdev-nav-item-hover: #f1f5fa;
+  --mcdev-nav-item-active-bg: #eaf3fd;
+  --mcdev-nav-item-active-border: #bfd9f8;
+  --mcdev-nav-item-active-text: #245ea3;
+  --mcdev-nav-indicator: #4a90e2;
+  --mcdev-switch-off-bg: #cbd5e1;
+  --mcdev-tab-bg: #e6ecf4;
+  --mcdev-tab-hover-bg: #dce4f0;
+  --mcdev-tab-active-bg: #ffffff;
+  --mcdev-tab-active-text: #245ea3;
+  --mcdev-tab-active-indicator: #4a90e2;
+
+  --mcdev-table-header-bg: #f5f8fc;
+  --mcdev-table-header-image: none;
+  --mcdev-table-row-bg: #ffffff;
+  --mcdev-table-row-alt-bg: #fafcff;
+  --mcdev-table-row-hover-bg: #f0f6fe;
+  --mcdev-table-border: #e3eaf3;
+
+  --mcdev-radius-sm: 6px;
+  --mcdev-radius-md: 9px;
+  --mcdev-radius-lg: 14px;
+  --mcdev-specular-top: transparent;
+  --mcdev-specular-bottom: transparent;
+  --mcdev-card-shadow: 0 4px 14px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mcdev-dialog-shadow: 0 20px 48px rgba(15, 23, 42, 0.16);
+  --mcdev-btn-bottom-pad: 0px;
+  --mcdev-btn-press-pad: 0px;
+  --mcdev-btn-primary-shadow: 0 2px 6px rgba(74, 144, 226, 0.26);
+  --mcdev-btn-primary-hover-shadow: 0 4px 12px rgba(53, 122, 189, 0.30);
+  --mcdev-btn-primary-active-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  --mcdev-btn-secondary-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mcdev-btn-secondary-hover-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  --mcdev-btn-secondary-active-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+  --mcdev-btn-danger-shadow: 0 2px 6px rgba(220, 38, 38, 0.2);
+  --mcdev-btn-danger-hover-shadow: 0 4px 10px rgba(185, 28, 28, 0.25);
+  --mcdev-btn-danger-active-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  --mcdev-btn-neutral-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mcdev-btn-neutral-hover-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+
+  --mcdev-scroll-track: #edf1f7;
+  --mcdev-scroll-thumb: #c0ccdc;
+  --mcdev-scroll-thumb-hover: #96a8c0;
+
+  --mc-core-off-black: #ffffff;
+  --mc-core-rich-black: #141c27;
+  --mc-core-grey-6: #ffffff;
+  --mc-core-grey-5: #edf1f7;
+  --mc-core-grey-4: #d4deeb;
+  --mc-core-grey-3: #64748b;
+  --mc-core-grey-2: #435165;
+  --mc-core-grey-1: #141c27;
+  --mc-default-focus: #4a90e2;
+
+  --mcdev-font-sans: "Inter", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --mcdev-font-heading: "Inter", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+
+/* 3. 暗黑（参考 VS Code Dark Modern：中性炭黑灰 0 偏蓝 + 锐利工程风 + VS Code 蓝） */
+html[data-mcdev-enabled="true"][data-mcdev-theme="cool-dark"] {
+  color-scheme: dark;
+
+  --mcdev-bg-canvas: #1f1f1f;
+  --mcdev-bg-canvas-image: none;
+  --mcdev-bg-sidebar: #252526;
+  --mcdev-bg-sidebar-image: none;
+  --mcdev-bg-header: #252526;
+  --mcdev-bg-header-image: none;
+  --mcdev-bg-surface: #252526;
+  --mcdev-bg-surface-image: none;
+  --mcdev-bg-surface-alt: #2b2b2c;
+  --mcdev-bg-surface-hover: #2f2f31;
+  --mcdev-bg-surface-sunken: #1e1e1e;
+  --mcdev-bg-surface-deep: #141414;
+  --mcdev-bg-overlay: rgba(0, 0, 0, 0.65);
+  --mcdev-loading-bg: rgba(24, 24, 24, 0.72);
+
+  --mcdev-header-text: #cccccc;
+  --mcdev-header-text-muted: #9d9d9d;
+  --mcdev-header-shadow: none;
+
+  --mcdev-text-primary: #e4e4e4;
+  --mcdev-text-secondary: #bbbbbb;
+  --mcdev-text-muted: #969696;
+  --mcdev-text-disabled: #929292;
+  --mcdev-text-on-primary: #ffffff;
+  --mcdev-text-on-secondary: #e2e2e2;
+
+  --mcdev-border-strong: #454545;
+  --mcdev-border-subtle: #333333;
+  --mcdev-border-hairline: rgba(255, 255, 255, 0.08);
+  --mcdev-border-width: 1px;
+  --mcdev-card-border-width: 1px;
+  --mcdev-focus-ring: #0078d4;
+  --mcdev-sort-caret: #7a7a7a;
+
+  --mcdev-primary: #0078d4;
+  --mcdev-primary-hover: #026ec1;
+  --mcdev-primary-active: #005a9e;
+  --mcdev-primary-shadow: transparent;
+  --mcdev-primary-tint: #3794ff;
+  --mcdev-primary-soft: rgba(0, 120, 212, 0.22);
+  --mcdev-link: #5cb3ff;
+  --mcdev-link-hover: #85c6ff;
+  --mcdev-accent-shadow: rgba(0, 120, 212, 0.22);
+
+  --mcdev-secondary-bg: #313131;
+  --mcdev-secondary-hover: #3c3c3c;
+  --mcdev-secondary-active: #282828;
+  --mcdev-secondary-shadow: transparent;
+  --mcdev-secondary-border: #474747;
+
+  --mcdev-disabled-bg: #262626;
+  --mcdev-disabled-border: #3a3a3a;
+  --mcdev-disabled-text: #9a9a9a;
+  --mcdev-disabled-shadow: none;
+
+  --mcdev-danger: #c72e2e;
+  --mcdev-danger-hover: #dc3a3a;
+  --mcdev-danger-active: #a32222;
+  --mcdev-danger-shadow: transparent;
+  --mcdev-danger-text: #f48771;
+  --mcdev-warning: #cca700;
+  --mcdev-warning-text: #e2c08d;
+  --mcdev-info: #0078d4;
+  --mcdev-info-text: #4daafc;
+  --mcdev-success-text: #4daafc;
+
+  --mcdev-input-bg: #313131;
+  --mcdev-input-hover-bg: #363636;
+  --mcdev-input-border: #3c3c3c;
+  --mcdev-input-hover-border: #555555;
+  --mcdev-input-focus-border: #0078d4;
+  --mcdev-input-shadow: none;
+  --mcdev-input-hover-shadow: none;
+  --mcdev-input-focus-shadow: 0 0 0 1px #0078d4;
+  --mcdev-placeholder: #8e8e8e;
+
+  --mcdev-select-bg: #313131;
+  --mcdev-select-hover-bg: #383838;
+  --mcdev-select-focus-bg: #2c2c2c;
+  --mcdev-select-text: #e4e4e4;
+  --mcdev-select-placeholder: #969696;
+  --mcdev-select-caret: #c5c5c5;
+  --mcdev-select-border: #424242;
+  --mcdev-select-shadow: none;
+  --mcdev-select-hover-shadow: none;
+  --mcdev-select-focus-shadow: 0 0 0 1px #0078d4;
+  --mcdev-select-pad-bottom: 0px;
+
+  --mcdev-nav-item-bg: transparent;
+  --mcdev-nav-item-hover: #2f3133;
+  --mcdev-nav-item-active-bg: #37373d;
+  --mcdev-nav-item-active-text: #ffffff;
+  --mcdev-nav-indicator: #0078d4;
+  --mcdev-switch-off-bg: #454545;
+  --mcdev-tab-bg: #2d2d2d;
+  --mcdev-tab-hover-bg: #353535;
+  --mcdev-tab-active-bg: #1f1f1f;
+  --mcdev-tab-active-text: #ffffff;
+  --mcdev-tab-active-indicator: #0078d4;
+
+  --mcdev-table-header-bg: #2b2b2c;
+  --mcdev-table-header-image: none;
+  --mcdev-table-row-bg: #252526;
+  --mcdev-table-row-alt-bg: #282829;
+  --mcdev-table-row-hover-bg: #2a2d2e;
+  --mcdev-table-border: #333333;
+
+  --mcdev-radius-sm: 2px;
+  --mcdev-radius-md: 4px;
+  --mcdev-radius-lg: 5px;
+  --mcdev-specular-top: transparent;
+  --mcdev-specular-bottom: transparent;
+  --mcdev-card-shadow: none;
+  --mcdev-dialog-shadow: 0 12px 36px rgba(0, 0, 0, 0.56);
+  --mcdev-btn-bottom-pad: 0px;
+  --mcdev-btn-press-pad: 0px;
+  --mcdev-btn-primary-shadow: none;
+  --mcdev-btn-primary-hover-shadow: none;
+  --mcdev-btn-primary-active-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  --mcdev-btn-secondary-shadow: none;
+  --mcdev-btn-secondary-hover-shadow: none;
+  --mcdev-btn-secondary-active-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+  --mcdev-btn-danger-shadow: none;
+  --mcdev-btn-danger-hover-shadow: none;
+  --mcdev-btn-danger-active-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+  --mcdev-btn-neutral-shadow: none;
+  --mcdev-btn-neutral-hover-shadow: none;
+
+  --mcdev-scroll-track: #1b1b1b;
+  --mcdev-scroll-thumb: #424242;
+  --mcdev-scroll-thumb-hover: #585858;
+
+  --mc-core-off-black: #1f1f1f;
+  --mc-core-rich-black: #181818;
+  --mc-core-grey-6: #252526;
+  --mc-core-grey-5: #2b2b2c;
+  --mc-core-grey-4: #3c3c3c;
+  --mc-core-grey-3: #bbbbbb;
+  --mc-core-grey-2: #d8d8d8;
+  --mc-core-grey-1: #e4e4e4;
+  --mc-core-green-5: #0078d4;
+  --mc-core-green-6: #0065b3;
+  --mc-core-green-3: #3794ff;
+  --mc-core-green-2: #4daafc;
+  --mc-default-focus: #0078d4;
+
+  --mcdev-font-sans: "Segoe UI", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  --mcdev-font-heading: "Segoe UI", "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+
+/* 4. 木纹（手绘卡通木纹慵懒家居风：横向卡通木纹侧栏 + 干净暖奶油纯色画布 + 棉麻暖白卡片 + 扁平纯色按键） */
+html[data-mcdev-enabled="true"][data-mcdev-theme="warm-wood"] {
+  color-scheme: light;
+
+  /* 仅侧边栏与屋檐装饰使用横向手绘卡通木纹，主画布与按钮保持干净纯色 */
+  --mcdev-bg-canvas: #f6f0e4;
+  --mcdev-bg-canvas-image: none;
+  --mcdev-bg-sidebar: #e6cda6;
+  --mcdev-bg-sidebar-image: var(--mcdev-wood-cartoon-tex);
+  --mcdev-bg-header: #fcf8f0;
+  --mcdev-bg-header-image: none;
+  --mcdev-bg-surface: #fffdf9;
+  --mcdev-bg-surface-image: none;
+  --mcdev-bg-surface-alt: #f6efe2;
+  --mcdev-bg-surface-hover: #efe4d2;
+  --mcdev-bg-surface-sunken: #f4ece0;
+  --mcdev-bg-surface-deep: #eadec9;
+  --mcdev-bg-overlay: rgba(58, 40, 22, 0.36);
+  --mcdev-loading-bg: rgba(255, 253, 249, 0.84);
+
+  --mcdev-header-text: #3d2a1b;
+  --mcdev-header-text-muted: #705844;
+  --mcdev-header-shadow: 0 2px 10px rgba(92, 64, 34, 0.05);
+
+  --mcdev-text-primary: #3d2a1b;
+  --mcdev-text-secondary: #5e4735;
+  --mcdev-text-muted: #745d49;
+  --mcdev-text-disabled: #7a6653;
+  --mcdev-text-on-primary: #fffaf2;
+  --mcdev-text-on-secondary: #402c1c;
+
+  --mcdev-border-strong: #d4be9f;
+  --mcdev-border-subtle: #e4d5be;
+  --mcdev-border-hairline: rgba(128, 92, 56, 0.13);
+  --mcdev-border-width: 1px;
+  --mcdev-card-border-width: 1px;
+  --mcdev-focus-ring: rgba(154, 99, 56, 0.28);
+  --mcdev-sort-caret: #a38c74;
+
+  /* 温暖焦糖栗子扁平纯色主按钮（零木纹、零渐变、对暖奶白字对比度 > 5.3） */
+  --mcdev-primary: #945d32;
+  --mcdev-primary-hover: #7f4e28;
+  --mcdev-primary-active: #6b401f;
+  --mcdev-primary-shadow: transparent;
+  --mcdev-primary-tint: #a86d3e;
+  --mcdev-primary-soft: rgba(148, 93, 50, 0.12);
+  --mcdev-link: #855129;
+  --mcdev-link-hover: #5e3719;
+
+  /* 干净暖燕麦奶油扁平纯色次级按钮（零木纹、零微拟态） */
+  --mcdev-secondary-bg: #f4eadb;
+  --mcdev-secondary-hover: #ecdec9;
+  --mcdev-secondary-active: #e2d0b5;
+  --mcdev-secondary-shadow: transparent;
+  --mcdev-secondary-border: #d9c3a5;
+
+  --mcdev-disabled-bg: #efe6d8;
+  --mcdev-disabled-border: #dfd1bd;
+  --mcdev-disabled-text: #725e4c;
+  --mcdev-disabled-shadow: none;
+
+  --mcdev-danger: #c44a3d;
+  --mcdev-danger-hover: #aa3c30;
+  --mcdev-danger-active: #8f3025;
+  --mcdev-danger-shadow: transparent;
+  --mcdev-danger-text: #b33d30;
+  --mcdev-warning: #c27b25;
+  --mcdev-warning-text: #8f5512;
+  --mcdev-info: #487399;
+  --mcdev-info-text: #355b7d;
+  --mcdev-success-text: #855129;
+
+  /* 干净棉麻暖白输入框 */
+  --mcdev-input-bg: #fffdf9;
+  --mcdev-input-hover-bg: #ffffff;
+  --mcdev-input-border: #dccab0;
+  --mcdev-input-hover-border: #bfa380;
+  --mcdev-input-focus-border: #945d32;
+  --mcdev-input-shadow: none;
+  --mcdev-input-hover-shadow: none;
+  --mcdev-input-focus-shadow: 0 0 0 3px rgba(148, 93, 50, 0.14);
+  --mcdev-placeholder: #947e68;
+
+  /* 柔和燕麦下拉选择框 */
+  --mcdev-select-bg: #fcf8f0;
+  --mcdev-select-hover-bg: #f6efe2;
+  --mcdev-select-focus-bg: #fffdf9;
+  --mcdev-select-text: #3d2a1b;
+  --mcdev-select-placeholder: #826b55;
+  --mcdev-select-caret: #634b37;
+  --mcdev-select-border: #dccab0;
+  --mcdev-select-shadow: none;
+  --mcdev-select-hover-shadow: none;
+  --mcdev-select-focus-shadow: 0 0 0 3px rgba(148, 93, 50, 0.14);
+  --mcdev-select-pad-bottom: 0px;
+
+  --mcdev-nav-item-bg: transparent;
+  --mcdev-nav-item-hover: rgba(255, 253, 249, 0.52);
+  --mcdev-nav-item-active-bg: #fffdf9;
+  --mcdev-nav-item-active-text: #804d26;
+  --mcdev-nav-indicator: #945d32;
+  --mcdev-switch-off-bg: #d1bda1;
+  --mcdev-tab-bg: #f3e8d7;
+  --mcdev-tab-hover-bg: #eadbc4;
+  --mcdev-tab-active-bg: #945d32;
+  --mcdev-tab-active-text: #fffaf2;
+  --mcdev-tab-active-indicator: #945d32;
+
+  /* 表头与卡片头：清爽浅蜂蜜奶油纯色（无杂乱纹路） */
+  --mcdev-table-header-bg: #f5ecdc;
+  --mcdev-table-header-image: none;
+  --mcdev-table-row-bg: #fffdf9;
+  --mcdev-table-row-alt-bg: #faf5ec;
+  --mcdev-table-row-hover-bg: #f3e9d9;
+  --mcdev-table-border: #ebe0cf;
+
+  /* 慵懒圆润家居大圆角 + 轻柔单向落地影（零微拟态、零立体厚底） */
+  --mcdev-radius-sm: 8px;
+  --mcdev-radius-md: 12px;
+  --mcdev-radius-lg: 16px;
+  --mcdev-specular-top: transparent;
+  --mcdev-specular-bottom: transparent;
+  --mcdev-card-shadow: 0 5px 18px rgba(96, 68, 36, 0.06);
+  --mcdev-dialog-shadow: 0 18px 42px rgba(58, 40, 22, 0.16);
+  --mcdev-btn-bottom-pad: 0px;
+  --mcdev-btn-press-pad: 0px;
+  --mcdev-btn-primary-shadow: none;
+  --mcdev-btn-primary-hover-shadow: none;
+  --mcdev-btn-primary-active-shadow: none;
+  --mcdev-btn-secondary-shadow: none;
+  --mcdev-btn-secondary-hover-shadow: none;
+  --mcdev-btn-secondary-active-shadow: none;
+  --mcdev-btn-danger-shadow: none;
+  --mcdev-btn-danger-hover-shadow: none;
+  --mcdev-btn-danger-active-shadow: none;
+  --mcdev-btn-neutral-shadow: none;
+  --mcdev-btn-neutral-hover-shadow: none;
+
+  --mcdev-scroll-track: #f1e8d8;
+  --mcdev-scroll-thumb: #cdb696;
+  --mcdev-scroll-thumb-hover: #b39672;
+
+  --mc-core-off-black: #fffdf9;
+  --mc-core-rich-black: #3d2a1b;
+  --mc-core-grey-6: #fffdf9;
+  --mc-core-grey-5: #f6f0e4;
+  --mc-core-grey-4: #e4d5be;
+  --mc-core-grey-3: #745d49;
+  --mc-core-grey-2: #5e4735;
+  --mc-core-grey-1: #3d2a1b;
+  --mc-core-green-5: #945d32;
+  --mc-core-green-6: #7f4e28;
+  --mc-core-green-3: #a86d3e;
+  --mc-core-green-2: #bc8254;
+  --mc-default-focus: #945d32;
+
+  --mcdev-font-sans: "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --mcdev-font-heading: "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCDevTheme - 开发者平台主题管理器</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img class="brand-icon" src="../../icons/icon128.png" alt="MCDevTheme">
+        <div class="brand-text">
+          <h1>MCDev 主题管理器</h1>
+          <p>主题风格与配色切换</p>
+        </div>
+      </div>
+      <label class="master-switch" title="启用或暂停页面美化">
+        <input type="checkbox" id="toggle-enabled">
+        <span class="switch-track">
+          <span class="switch-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <main class="popup-body" id="popup-body">
+      <section class="panel-section">
+        <div class="section-head">
+          <div class="section-title">选择界面风格</div>
+          <div class="section-actions">
+            <button type="button" class="mini-action is-hidden" id="restore-builtin-btn" title="恢复已卸载的内置主题包">恢复</button>
+            <button type="button" class="mini-action" id="import-pack-btn" title="导入自定义 .mcdev-theme.json 主题包">+ 导入</button>
+            <input type="file" id="import-pack-input" accept=".json,.mcdev-theme.json,application/json" hidden>
+          </div>
+        </div>
+        <div class="pack-notice" id="pack-notice"></div>
+        <div class="theme-list" id="theme-list"></div>
+      </section>
+
+      <section class="accent-section" id="accent-section">
+        <div class="accent-head">
+          <span class="accent-title">主题色</span>
+          <button type="button" class="accent-reset" id="accent-reset">默认</button>
+        </div>
+        <div class="accent-row" id="accent-row"></div>
+        <div class="accent-picker-slot" id="accent-picker-slot"></div>
+      </section>
+
+      <section class="options-section">
+        <label class="option-row">
+          <span>顶栏显示快捷主题切换按钮</span>
+          <input type="checkbox" id="toggle-top-switcher">
+        </label>
+      </section>
+    </main>
+
+    <div class="confirm-overlay" id="confirm-overlay" aria-hidden="true">
+      <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="confirm-title" id="confirm-title">确认卸载主题</div>
+        <div class="confirm-desc" id="confirm-desc"></div>
+        <div class="confirm-actions">
+          <button type="button" class="confirm-btn confirm-cancel" id="confirm-cancel">取消</button>
+          <button type="button" class="confirm-btn confirm-ok" id="confirm-ok">确认卸载</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/builtin-packs.js"></script>
+  <script src="../shared/themes.js"></script>
+  <script src="../shared/color-picker.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "MCDevTheme - 开发者平台主题管理器",
+  "short_name": "MCDevTheme",
+  "version": "1.0.0",
+  "description": "适用于开发者内容管理平台的第三方多主题美化与配色管理器：内置原皮及8套可软卸载皮肤（方块世界、简约浅白、极客暗黑、居家木纹、极简工业、奶油曲奇、橙色警告、贺新春），支持本地 JSON 主题包导入。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "MCDevTheme - 开发者平台主题管理器",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mcdev.webapp.163.com/*"
+      ],
+      "js": [
+        "src/shared/builtin-packs.js",
+        "src/shared/themes.js",
+        "src/content/early.js"
+      ],
+      "css": [
+        "src/styles/tokens.css",
+        "src/styles/base.css",
+        "src/styles/components.css",
+        "src/styles/pages.css",
+        "src/styles/switcher.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://mcdev.webapp.163.com/*"
+      ],
+      "js": [
+        "src/shared/color-picker.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/assets/*.svg"
+      ],
+      "matches": [
+        "https://mcdev.webapp.163.com/*"
+      ]
+    }
+  ]
+}
