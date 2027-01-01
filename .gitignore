@@ -12,6 +12,7 @@ cookies.json
 node_modules/
 dist/.store-stage/
 dist/MCDevTheme-edge-store-*.zip
+store-assets/
 
 # 系统与编辑器杂项
 .DS_Store
