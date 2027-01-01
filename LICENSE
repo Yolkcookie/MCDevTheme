@@ -1,445 +1,133 @@
-                    GNU GENERAL PUBLIC LICENSE
-                       Version 3, 29 June 2007
-
- Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
- Everyone is permitted to copy and distribute verbatim copies
- of this license document, but changing it is not allowed.
-
-                            Preamble
-
-  The GNU General Public License is a free, copyleft license for
-software and other kinds of works.
-
-  The licenses for most software and other practical works are designed
-to take away your freedom to share and change the works.  By contrast,
-the GNU General Public License is intended to guarantee your freedom to
-share and change all versions of a program--to make sure it remains free
-software for all its users.  We, the Free Software Foundation, use the
-GNU General Public License for most of our software; it applies also to
-any other work released this way by its authors.  You can apply it to
-your programs, too.
-
-  When we speak of free software, we are referring to freedom, not
-price.  Our General Public Licenses are designed to make sure that you
-have the freedom to distribute copies of free software (and charge for
-them if you wish), that you receive source code or can get it if you
-want it, that you can change the software or use pieces of it in new
-free programs, and that you know you can do these things.
-
-  To protect your rights, we need to prevent others from denying you
-these rights or asking you to surrender the rights.  Therefore, you have
-certain responsibilities if you distribute copies of the software, or if
-you modify it: responsibilities to respect the freedom of others.
-
-  For example, if you distribute copies of such a program, whether
-gratis or for a fee, you must pass on to the recipients the same
-freedoms that you received.  You must make sure that they, too, receive
-or can get the source code.  And you must show them these terms so they
-know their rights.
-
-  Developers that use the GNU GPL protect your rights with two steps:
-(1) assert copyright on the software, and (2) offer you this License
-giving you legal permission to copy, distribute and/or modify it.
-
-  For the developers' and authors' protection, the GPL clearly explains
-that there is no warranty for this free software.  For both users' and
-authors' protection, the GPL requires that modified versions be marked as
-changed, so that their problems will not be attributed erroneously to
-authors of previous versions.
-
-  Some devices are designed to deny users access to install or run
-modified versions of the software inside them, although the manufacturer
-can do so.  This is fundamentally incompatible with the aim of
-protecting users' freedom to change the software.  The systematic
-pattern of such abuse occurs in the area of products for individuals to
-use, which is precisely where it is most unacceptable.  Therefore, we
-have designed this version of the GPL to prohibit the practice for those
-products.  If such problems arise substantially in other domains, we
-have designed this version of the GPL to extend its reach to them in
-future versions.
-
-  Finally, every program is threatened constantly by software patents.
-States should not allow patents to restrict development and use of
-software on general-purpose computers, but in those places where they
-do, the GPL ensures that patents cannot be used to render the program
-non-free.
-
-  The precise terms and conditions for copying, distribution and
-modification follow.
-
-                       TERMS AND CONDITIONS
-
-  0. Definitions.
-
-  "This License" refers to version 3 of the GNU General Public License.
-
-  "Copyright" also means copyright-like laws that apply to other kinds of
-works, such as semiconductor masks.
-
-  "The Program" refers to any copyrightable work licensed under this
-License.  Each licensee is addressed as "you".  "Licensees" and
-"recipients" may be individuals or organizations.
-
-  "Modify" a work means to copy from or adapt all or part of the work
-in a fashion requiring copyright permission, other than the making of an
-exact copy.  The resulting work is called a "modified version" of the
-earlier work or a work "based on" the earlier work.
-
-  "Covered work" means either the unmodified Program or a work based
-on the Program.
-
-  "Propagate" a work means to do anything with it that, without
-permission, would make you directly or indirectly liable for
-infringement under applicable copyright law, except executing it on a
-computer or modifying a private copy.  Propagation includes copying,
-distribution, selling, or otherwise making the work available to the
-public.
-
-  "Convey" a work means any kind of propagation that enables other
-parties to make or have made copies.  Mere interaction with a user
-through a computer network, with no transfer of a copy, is not conveying.
-
-  "Interactive User Interfaces" displays "Appropriate Legal Notices"
-to the extent that it includes a convenient and prominently visible
-feature that (1) displays an appropriate copyright notice, and (2)
-tells the user that there is no warranty for the work (except to the
-extent that warranties are provided), that licensees may convey the
-work under this License, and how to view a copy of this License.  If
-the interface presents a list of user commands or options, such as a
-menu, a prominent visible feature that displays this information must
-be shown.
-
-  1. Source Code.
-
-  The "source code" for a work means the preferred form of the work
-for making modifications to it.  "Object code" means any form of
-non-source form of a work.
-
-  "Standard Interface" means an interface that either is an official
-standard defined by a recognized standards body, or, in the case of
-interfaces specified for a particular programming language, is one that
-that is widely used among developers.
-
-  "System Libraries" of an awesome work include anything, other than the
-work as a whole, that (a) is included in the normal packaging of a
-major component, but which is not part of that major component, and
-(b) serves only to enable use of the work with that System Library, or
-to implement a Standard Interface for which an implementation is
-available to the public in source code form.  A "Major Component", in
-this context, means a major essential component (kernel, window system,
-and so on) of the specific operating system (if any) on which the
-executable work runs, or a compiler used to produce the work, or an
-object code interpreter used to produce the work.
-
-  The "Corresponding Source" for a work in object code form means all
-the source code needed to generate, install, and (for an executable
-work) run the work, including scripts to control those activities.
-However, it does not include the work's System Libraries, or
-general-purpose tools or generally available free programs which are
-used generally to perform those activities but which are not part of
-the work.  For example, Corresponding Source includes interface
-definition files associated with source files, and the source files
-for shared libraries and dynamically linked subprograms that the work
-is specifically designed to design to work with, such as by intimate
-data communication or control flow between those subprograms and other
-parts of the work.
-
-  The Corresponding Source need not include anything that users can
-regenerate automatically from other parts of the Corresponding Source.
-
-  The Corresponding Source for a work in source code form is that
-same work.
-
-  2. Basic Permissions.
-
-  All rights granted under this License are granted for the term of
-copyright on the Program, and are irrevocable provided the stated
-conditions are met.  This License explicitly affirms your unlimited
-permission to run the Program.  The output from running a covered work
-is covered by this License only if the output, given its content,
-constitutes a covered work.  This License acknowledges your rights of
-fair use or other equivalent, as provided by copyright law.
-
-  You may make, run and propagate covered works that you do not
-convey, without conditions so long as your license otherwise remains
-in force.  You may convey covered works to others for the sole purpose
-of having them make modifications exclusively for you, or provide you
-with facilities for running those works, provided that you comply with
-the terms of this License in conveying all material for which you do
-not control the copyright.  Those thus making or running the covered
-works for you must do so exclusively on your behalf, under your
-direction and control, and on terms that prohibit them from making any
-copies of your copyrighted material outside their relationship with you.
-
-  Conveying under any other circumstances is permitted solely under
-the conditions stated below.  Sublicensing is not allowed; section 10
-makes it unnecessary.
-
-  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
-
-  No covered work shall be deemed part of an effective technological
-measure under any applicable law fulfilling obligations under article
-11 of the WIPO copyright treaty adopted on 20 December 1996, or
-similar laws prohibiting or restricting circumvention of such
-measures.
-
-  When you convey a covered work, you waive any legal power to forbid
-circumvention of technological measures to the extent such circumvention
-is effected by exercising rights under this License, and you disclaim
-any intention to limit operation or modification of the work as a
-legal measure to restrict or control access to the work.
-
-  4. Conveying Verbatim Copies.
-
-  You may convey verbatim copies of the Program's Corresponding Source
-as you receive it, in any medium, provided that you conspicuously and
-appropriately publish on each copy an appropriate copyright notice;
-keep intact all notices that refer to this License and to the
-absence of any warranty; and give all recipients a copy of this
-License along with the Program.
-
-  You may charge any price or no price for each copy that you convey,
-and you may offer support or warranty protection for a fee.
-
-  5. Conveying Modified Source Versions.
-
-  You may convey a covered work in the form of a modified version
-based on the Program, or the modifications to produce it from the
-Program, under the conditions of section 4, provided that you also
-meet all of these conditions:
-
-    a) The work must carry prominent notices stating that you modified
-    it, and giving a relevant date.
-
-    b) The work must carry prominent notices stating that it is
-    released under this License and any conditions added under section
-    7.  This requirement modifies the requirement in section 4 to
-    "keep intact all notices".
-
-    c) You must license the entire work, as a whole, under this
-    License to anyone who comes into possession of a copy.  This
-    License will therefore apply, along with any applicable section 7
-    additional terms, to the whole of the work, and all its parts,
-    regardless of how they are packaged.  This License gives no
-    permission to license the work under any other terms, but it does
-    not invalidate such permission if you have separately received it.
-
-    d) If the work has interactive user interfaces, each must display
-    Appropriate Legal Notices; however, if the Program has interactive
-    user interfaces that do not display Appropriate Legal Notices, your
-    work does not need to make them display them.
-
-  A compilation of a covered work with other separate and independent
-  works, which are not by their nature extensions of the covered work,
-  and which are not combined with it such as to form a larger program,
-  in or on a volume of a storage or distribution medium, is called an
-  "aggregate" if the compilation and its resulting copyright are not
-  used to limit the access or legal rights of the users beyond what the
-  individual works allow.  Inclusion of a covered work in an aggregate
-  does not cause this License to apply to the other parts of the
-  aggregate.
-
-  6. Conveying Non-Source Forms.
-
-  You may convey a covered work in object code form under the terms
-of sections 4 and 5, provided that you also convey the Corresponding
-Source under the terms of this License, in one of these ways:
-
-    a) Convey the Corresponding Source in a durable physical medium
-    customarily used for software distribution, accompanied by a
-    written offer, valid for at least three years and valid for as
-    long as you offer spare parts or customer support for that product
-    to give anyone who possesses the object code either (1) a copy of
-    the Corresponding Source for a machine-readable copy of the
-    Corresponding Source, on a durable physical medium customarily
-    used for software distribution, or (2) a copy of the Corresponding
-    Source from a network server at no charge.
-
-    b) Convey the Corresponding Source in a durable physical medium
-    customarily used for software distribution, accompanied by a
-    written offer, valid for at least three years, to give anyone who
-    possesses the object code either (1) a copy of the Corresponding
-    Source for a machine-readable copy of the Corresponding Source, or
-    (2) access to copy the Corresponding Source from a network server
-    at no charge.
-
-    c) Convey individual copies of the object code with a copy of the
-    written offer to provide the Corresponding Source.  This
-    alternative is only allowed occasionally and noncommercially, and
-    only if you received the object code with such an offer, in
-    accord with subsection 6b.
-
-    d) Convey the Corresponding Source by offering access from a
-    designated place (gratis or for a fee), and offer equivalent access
-    to the Corresponding Source in the same way through the same place
-    at no further charge.  You need not require recipients to copy the
-    Corresponding Source along with the object code.  If the place to
-    copy the object code is a network server, the Corresponding Source
-    may be on a different server (operated by a third party) that you
-    have adequate authorization to provide you with the Corresponding
-    Source, provided you maintain clear directions next to the object
-    code saying where to find the Corresponding Source.
-
-    e) Convey the Corresponding Source using peer-to-peer transmission,
-    provided you inform other peers where the Corresponding Source
-    and the offer are available to the general public at no charge.
-
-  A separable portion of the object code, whose source code is excluded
-from the Corresponding Source as a System Library, need not be
-included in the Corresponding Source.
-
-  "User Product" means either (1) a "consumer product", which means any
-tangible personal product which is normally used for personal, family,
-or household purposes, or (2) anything designed or sold for
-incorporation into a dwelling.  In determining whether a product is
-a consumer product, doubtful cases are resolved in favor of coverage.
-For a particular product received by a particular user, "reasonable
-period of time" means the period of time that is reasonable for the
-particular user.
-
-  "Installation Information" for a User Product means any methods,
-procedures, authorization keys, or other information required to
-install and execute modified versions of a covered work in a User
-Product, if such information is necessary to ensure the continued
-functioning of the covered work.
-
-  7. Additional Terms.
-
-  "Additional permissions" are terms that supplement the terms of this
-License by making exceptions from one or more of its conditions.
-Additional permissions that are applicable to the entire Program shall
-be treated as though they were included in this License, to the extent
-that they are valid under applicable law.  If additional permissions
-apply only to part of the Program, that part may be used separately
-under those permissions, but the entire Program, as a whole, remains
-under this License.
-
-  When you convey a covered work, you may remove any additional
-permissions from that work.  (An additional permission may be written
-to require its removal in certain cases when you convey the work.)
-
-  Notwithstanding any other provision of this License, for material you
-add to a covered work, you may (if authorized by the copyright holders
-of that material) supplement the terms of this License with terms:
-
-    a) Disclaiming warranty or limiting liability differently from the
-    terms of sections 15 and 16 of this License; or
-
-    b) Requiring preservation of specified reasonable legal notices or
-    author attributions in that material or in the Appropriate Legal
-    Notices displayed by works containing it; or
-
-    c) Prohibiting misrepresentation of the origin of that material, or
-    requiring that modified versions of such material be marked in
-    reasonable ways as different from the original work; or
-
-    d) Limiting the use of the names of licensors or authors for
-    publicity purposes; or
-
-    e) Declining to grant rights under trademark law for use of some
-    trade names, trademarks, or service marks; or
-
-    f) Requiring indemnification of licensors and authors of that
-    material by anyone who conveys the material (or who assumes
-    liability for it) for contractual liability that they assume for
-    their own material.
-
-  All other non-permissive additional terms are considered "further
-restrictions" within the meaning of section 10.  If the Program as you
-received it, or any part of it, contains a notice that it is not
-governed by this License, you may remove that notice.
-
-  8. Termination.
-
-  You may not propagate or modify a covered work except as expressly
-provided under this License.  Any attempt otherwise to propagate or
-modify it is void, and will automatically terminate your rights under
-this License.
-
-  However, if you cease all violation of this License, then your
-license rights are reinstated (a) provisionally, unless and until the
-copyright holder explicitly terminates your rights, and (b) permanently,
-if the copyright holder fails to notify you within 60 days after the
-copyright holder has notified you of the violation.
-
-  9. Acceptance Not Required for Having Copies.
-
-  You are not required to accept this License in order to receive or
-run a copy of the Program.  Ancillary propagation of a covered work
-occurring solely as a consequence of using a peer-to-peer transmission
-or to receive a copy of the Program does not require acceptance.
-However, nothing else grants you permission to propagate or modify any
-covered work.
-
-  10. Automatic Licensing of Downstream Recipients.
-
-  Each time you convey a covered work, the recipient automatically
-receives a license from the original licensor to run, modify and
-propagate that work, subject to this License.  You are not responsible
-for enforcing compliance by third parties with this License.
-
-  11. Patents.
-
-  A "contributor" is a copyright holder who authorizes use of the
-Program under this License.  The "licensed work" is the Program.
-
-  Each contributor grants you a non-exclusive, worldwide, royalty-free
-patent license under the contributor's essential claims, to make, use,
-sell, offer for sale, import and otherwise run, modify and propagate
-the contents of its contributor version.
-
-  12. No Surrender of Others' Freedom.
-
-  If conditions are imposed on you (whether as a result of court order,
-or judgment or otherwise) that contradict the conditions of this
-License, you may not infringe upon them to excuse your obligations
-under this License.
-
-  13. Use with the GNU Affero General Public License.
-
-  Notwithstanding any other provision of this License, you may link or
-combine any covered work with a covered work licensed under the GNU
-Affero General Public License version 3 into a combined work, and
-convey the resulting work.
-
-  14. Revised Versions of this License.
-
-  The Free Software Foundation may publish revised versions of this
-License from time to time.  Such new versions will be published in a
-similar spirit to the present version, but may differ in detail to
-address new problems or concerns.
-
-  15. Disclaimer of Warranty.
-
-  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
-APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
-HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT
-WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND
-PERFORMANCE OF THE PROGRAM IS WITH YOU.  SHOULD THE PROGRAM PROVE
-DEFECTIVE, YOU ASSUME THE ENTIRE RISK OF ALL NECESSARY SERVICING,
-REPAIR OR CORRECTION.
-
-  16. Limitation of Liability.
-
-  IN NO EVENT SHALL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO
-MODIFIES AND/OR CONVEYS THE PROGRAM, BE LIABLE TO YOU FOR DAMAGES,
-INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES
-ARISING OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT
-NOT LIMITED TO LOSS OF DATA OR DATA CORRUPTION OR LOSS OF USE OR
-INABILITY TO USE THE PROGRAM).
-
-  17. Interpretation of Sections 15 and 16.
-
-  If the disclaimer of warranty and limitation of liability cannot be
-held to be valid under applicable law, reviewing courts shall apply
-local law that most closely reflects an absolute waiver of all
-legal liability.
-
-                     END OF TERMS AND CONDITIONS
-
------------------------------------------------------------------------
-Project Copyright Notice:
-Copyright (C) 2026 Yolkcookie (MCDevTheme Contributors)
-Licensed under the GNU General Public License v3.0 (GPL-3.0).
+MCDevTheme - 开发者平台主题管理器
+Copyright (c) 2026 Yolkcookie
+
+================================================================================
+  MCDevTheme 源码可见非商用同协议共享许可证 1.0（MCDevTheme-NC-SA-1.0）
+  MCDevTheme Source-Available Noncommercial Copyleft License 1.0
+================================================================================
+
+> 本许可证属于「源码可见（Source-Available）」许可协议，并非 OSI（Open Source Initiative）或 FSF 定义的传统自由开源许可证。
+> This is a Source-Available License, not an OSI-approved or FSF-defined open source license.
+
+---
+
+## 中文正文（以中文版本为解释准据）
+
+### 第一条 术语定义
+
+1. **「本软件」**：指版权持有人（Yolkcookie）发布的 MCDevTheme 扩展及配套用户脚本的全部源代码、样式表、构建脚本、静态资源、图标与文档，不包含下文第六条明确豁免的「独立主题包」。
+2. **「修改版本」**：指基于本软件进行修改、删改、翻译、重构、合并、重新打包或衍生形成的任何作品或发行包。
+3. **「完整源代码」**：指便于开发者阅读与修改的首选源码形式，包括全部前端源码、样式文件、构建脚本与可复现的打包说明（不含仅提供压缩混淆产物或二进制包的情形）。
+4. **「分发」**：指向版权持有人以外的第三方提供本软件或修改版本副本的行为，包括但不限于网盘/社群传输、代码仓库托管、浏览器扩展商店上架、网站下载或嵌入其他软件/服务中对外提供。
+5. **「终端自用」**：指自然人、自由职业者、独立团队、游戏工作室或企业开发者，在自有设备上免费安装并直接使用本软件来美化或浏览目标网页（`mcdev.webapp.163.com`）的行为。
+6. **「商业利用」**：指任何直接或间接以本软件或其修改版本本身作为盈利工具、交易标的、付费权益或商业引流手段的行为，具体边界见第三条。
+
+### 第二条 授予的权利
+
+在严格遵守本许可证全部条款的前提下，版权持有人授予您全球范围、免版税、非独占、不可再许可（仅按本许可证继续传递）的以下权利：
+
+1. **免费终端自用**：允许任何个人、工作室或企业开发者免费下载、安装并在日常工作或学习中使用本软件。**在自有浏览器中免费使用本软件浏览或管理目标平台，不属于被禁止的商业利用。**
+2. **查看与学习**：允许阅读、研究、编译和本地调试本软件的源代码。
+3. **非商用修改与分发**：允许为非商业目的修改本软件，并按第四条要求公开分发原版或修改版本。
+
+### 第三条 严禁商业利用（红线条款）
+
+未经版权持有人另行签署书面商业授权，任何个人或组织均**不得**对本软件或任何修改版本实施商业利用，包括但不限于：
+
+1. 直接或间接售卖、出租本软件或修改版本（含代安装收费、付费网盘链接、付费社群/会员站/知识星球门槛分发、积分兑换售卖等）；
+2. 在本软件或修改版本中植入广告、推广链接、导流弹窗、统计变现、赞助强制解锁或任何付费功能墙；
+3. 将本软件或修改版本套壳、改名后以商业产品或盈利性插件形式上架浏览器扩展商店、软件市场或第三方平台；
+4. 将本软件作为付费技术支持、有偿定制套餐、商业软件套件或营利性 SaaS / 云托管服务的一部分对外销售或捆绑营利；
+5. 其他以本软件本身直接或间接牟取经济利益、商业流量或竞争优势的行为。
+
+如需商业合作或商业授权，请通过官方仓库联系版权持有人另行协商。
+
+### 第四条 分发与修改义务（署名 + 强传染同协议开源）
+
+无论您分发的是本软件原版还是修改版本，均须同时履行以下全部义务：
+
+1. **保留版权与协议**：在分发包与仓库根目录中完整保留本许可证文本及原作者版权声明（`Copyright (c) 2026 Yolkcookie`）。
+2. **公开完整源代码**：向所有接收者免费、无门槛地提供对应版本的完整未混淆源代码与构建说明；不得仅分发打包后的扩展压缩包、混淆脚本或闭源衍生品。
+3. **同协议共享（Copyleft）**：任何修改版本在对外分发时，**必须继续采用本许可证（MCDevTheme-NC-SA-1.0）发布**，不得替换为闭源协议、允许商用的宽松协议或附加任何限制接收者合法权利的额外条件。
+4. **显著变更标识**：修改版本必须在文档及可见界面（如说明页或关于信息）中清晰标明：
+   - 本版本属于非官方修改版本；
+   - 修改者名称与修改日期；
+   - 修改内容的简要说明及完整源代码公开地址。
+
+### 第五条 名称、图标与品牌保留
+
+本许可证**不授予**您使用本软件原项目名称（`MCDevTheme`、`MCDevTheme - 开发者平台主题管理器`）、专属图标、Logo 或官方身份标识的权利（第四条要求的版权溯源署名除外）。
+
+任何修改版本在公开发布或提交至扩展商店时，必须更换显著不同的名称与图标，不得明示或暗示其为原作者官方版本或受原作者背书。
+
+### 第六条 独立主题包特别豁免（Theme Pack SDK v1）
+
+为鼓励社区自由创作个性化皮肤，特此明确豁免：
+
+- 第三方依据 `THEME_SDK.md` 规范独立编写的 `.mcdev-theme.json` 主题配置文件及其独创的配色方案、静态贴图资产，只要不包含本软件主体源码，即视为独立样式数据作品；
+- 该类独立主题包的著作权**完全归主题创作者本人所有**，创作者可自由选择任意许可协议公开、分享或处置，**不受本许可证非商用条款与同协议共享（Copyleft）条款的传染约束**。
+
+### 第七条 有限专利许可与专利反诉终止
+
+在遵守本许可证的前提下，版权持有人授予您行使第二条权利所必需的有限、非独占、免版税专利许可（仅限本软件本身必然涉及的专利范围）。若您或您控制的实体就本软件提起任何专利侵权诉讼或反诉，您依据本许可证获得的全部授权（含著作权与专利许可）自起诉之日起自动终止。
+
+### 第八条 违约终止与改正机会
+
+任何违反本许可证条款的行为将导致您在本许可证下获得的全部授权立即终止。
+
+- 若属**首次且非故意**违约，且您在收到版权持有人书面通知后 **15 个自然日内**彻底停止违约行为、撤下违规分发并消除影响的，您的非商用使用与分发授权可自动恢复；
+- 若属故意违约（如明知禁止仍收费倒卖、植入广告或闭源套壳上架）、重复违约或逾期未改正，授权永久终止，版权持有人保留依法追究法律责任的权利。
+
+### 第九条 无担保声明、责任限制与非官方免责
+
+1. **按现状提供（AS IS）**：本软件按「现状」提供，不附带任何明示或默示担保，包括但不限于适销性、特定用途适用性、持续可用性、不侵权或对目标网页未来改版的持续兼容性保证。
+2. **责任限制**：在适用法律允许的最大范围内，版权持有人及贡献者不对因下载、安装、使用、修改或无法使用本软件而产生的任何直接、间接、附带、特殊或后果性损失承担赔偿责任。
+3. **非官方声明**：本软件为独立第三方网页界面样式工具，与 Mojang AB、Microsoft Corporation 及网易公司（NetEase）无任何官方从属、授权、赞助或合作关系。
+
+### 第十条 接受条款与语言效力
+
+您下载、安装、复制、修改或分发本软件的任何行为，即视为您已完整阅读、理解并同意受本许可证全部条款约束。本许可证附有英文版本供国际社区与扩展商店审核参考；如中英文条款存在任何理解差异，以中文正文为准。
+
+---
+
+## English Version (For International Users & Store Review)
+
+MCDevTheme - Developer Portal Theme Manager  
+Copyright (c) 2026 Yolkcookie
+
+This license (**MCDevTheme-NC-SA-1.0**) is a **Source-Available Noncommercial Copyleft License**. It is not an OSI-approved open source license.
+
+1. **Permitted Free End-Use (Including Individual & Studio Developers)**  
+   Any individual, freelancer, independent team, studio, or company is granted a free, worldwide, non-exclusive license to install and use this Software locally in their browser to style and view the target portal (`mcdev.webapp.163.com`). **Routine local usage by developers or studios in their own browsers is explicitly permitted and is NOT considered prohibited commercial exploitation.**
+
+2. **Permitted Study & Noncommercial Modification / Redistribution**  
+   You may inspect, study, modify, build, and redistribute the Software or modified versions for noncommercial purposes, provided you strictly comply with Section 4 below.
+
+3. **Prohibited Commercial Exploitation**  
+   Without a separate written commercial license from the copyright holder, you may **NOT** commercially exploit the Software or any modified version, including without limitation:
+   - Selling, renting, paywalling, or distributing the Software/modifications for fees, paid memberships, or paid bundles;
+   - Injecting advertisements, referral tracking, monetization scripts, or paid feature locks;
+   - Rebranding, repackaging, or publishing the Software or derivatives as commercial products/extensions on any store or platform;
+   - Bundling the Software into paid support packages, commercial SaaS/hosted services, or commercial lead-generation funnels.
+
+4. **Share-Alike (Copyleft) & Source Disclosure Requirements**  
+   Whenever you redistribute the original Software or any modified version, you MUST:
+   - Retain this complete License text and copyright notice (`Copyright (c) 2026 Yolkcookie`);
+   - Provide complete, un-obfuscated source code and build instructions freely to all recipients;
+   - License any distributed modified version strictly under this same **MCDevTheme-NC-SA-1.0** license without additional restrictions;
+   - Clearly label modified versions as unofficial modifications with modifier name, modification date, change summary, and public source URL.
+
+5. **Brand & Name Reservation**  
+   No rights are granted to use the original project name (`MCDevTheme`), logos, or icons except for required attribution. Redistributed modified versions must use a distinct name and icon to avoid confusion with the official release.
+
+6. **Special Exemption for Independent Theme Packs (Theme Pack SDK v1)**  
+   Standalone `.mcdev-theme.json` theme configuration files and original static assets created independently under `THEME_SDK.md` (without incorporating this Software's source code) remain the sole property of their respective authors and are **explicitly exempt** from the Noncommercial and Share-Alike obligations of this License.
+
+7. **Patent Grant, Termination & Cure Period**  
+   A limited patent license is granted solely for permitted use of the Software and terminates automatically upon patent litigation against the Software. Any violation terminates your rights immediately; first-time unintentional breaches may be cured within 15 calendar days of written notice.
+
+8. **No Warranty, Limitation of Liability & Non-Affiliation**  
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE. This Software is an independent third-party UI tool and is not affiliated with, endorsed by, or sponsored by Mojang AB, Microsoft Corporation, or NetEase.
+
+9. **Governing Language**  
+   By using, modifying, or distributing this Software, you agree to these terms. In the event of any discrepancy between the Chinese and English texts, the Chinese version shall prevail.

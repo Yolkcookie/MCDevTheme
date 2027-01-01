@@ -1,22 +1,18 @@
 # Microsoft Edge Add-ons 商店上架申请完整指南与表单文案
 
-本指南涵盖 **开源协议选型说明**、**商店压缩包生成**、**Partner Center 逐页填表可直接复制的中英文文案**、**审核备注模板** 以及 **常见拒审避坑清单**。
+本指南涵盖 **许可协议选型说明**、**商店压缩包生成**、**Partner Center 逐页填表可直接复制的中英文文案**、**审核备注模板** 以及 **常见拒审避坑清单**。
 
 ---
 
-## 一、开源协议为什么最终选定 GPL-3.0？
+## 一、许可协议说明：MCDevTheme-NC-SA-1.0（源码可见非商用同协议共享）
 
-在为个人独立开源浏览器扩展选型时，核心权衡如下：
+本项目最终采用专属中英双语源码可见非商用协议 **[MCDevTheme-NC-SA-1.0](../LICENSE)**，精准兼顾「防倒卖套壳」与「不误伤普通/工作室开发者」：
 
-| 协议 | 宽松度 | 防闭源套壳上架 | 免责保护 | 商业/二次分发约束 | 对本项目适用性 |
-| :--- | :---: | :---: | :---: | :--- | :--- |
-| **GPL-3.0** *(已选用)* | 中（强 Copyleft） | **极强**：改源码再发/上架必须开源并保留署名 | 极强 | 衍生扩展必须同样 GPL-3.0 开源 | **最推荐**：uBlock Origin、Violentmonkey、Stylus 等标杆扩展均采用，专治国内搬运党拿源码改名加广告闭源上架 |
-| **MPL-2.0** | 中高（文件级 Copyleft） | 中强：仅修改过的原文件需开源，新文件可闭源 | 强 | 适合库/大型项目，对小型扩展防护略弱于 GPL-3.0 | 备选 |
-| **Apache-2.0** | 高（宽松 + 专利授权） | 弱：允许拿走全部代码闭源改名上架（仅要求留 NOTICE） | 强 | 适合企业级 SDK / 框架 | 不防闭源套壳 |
-| **MIT** | 极高（最宽松） | 极弱：仅需保留一段版权声明即可完全闭源商用 | 较强 | 几乎无约束 | 若不在意他人闭源套壳可选 |
-
-**如何消除“第三方不敢做主题包”的顾虑？**  
-已在 [README.md](../README.md) 与 [THEME_SDK.md](../THEME_SDK.md) 写明豁免声明：*仅扩展主体代码遵循 GPL-3.0；社区创作者按 SDK 独立编写的 `.mcdev-theme.json` 主题包归作者本人所有，不受 GPL-3.0 传染*。
+- **欢迎免费自用**：明确允许个人、团队及工作室开发者在自有浏览器中完全免费安装使用，日常访问平台不属于被禁止的商业利用；
+- **严禁对软件本身牟利**：禁止售卖、付费群/网盘收费分发、植入广告引流、套壳上架或商业捆绑；
+- **强传染开源 + 品牌保留**：允许学习与非商用二改分发，但必须完整公开源码、沿用本协议、保留署名并更换名称与图标；
+- **独立主题包豁免**：社区创作者按 [THEME_SDK.md](../THEME_SDK.md) 独立编写的 `.mcdev-theme.json` 主题包完全归作者本人所有，不受本协议传染限制；
+- **Edge 商店 100% 合规**：Microsoft Edge Add-ons 商店允许 Source-Available 协议免费上架，且协议内已附完整英文版便于海外审核员核验。
 
 ---
 
@@ -93,7 +89,7 @@ node scripts/pack-store.mjs
   ```
 - **Description（详细描述，可直接复制）**：
   ```text
-  MCDevTheme 是一款专为开发者内容管理平台（mcdev.webapp.163.com）打造的开源多主题界面美化管理器，首帧零闪烁，让日常作品上架、数据分析与收益查看更加清晰舒适。
+  MCDevTheme 是一款专为开发者内容管理平台（mcdev.webapp.163.com）打造的免费多主题界面美化管理器，首帧零闪烁，让日常作品上架、数据分析与收益查看更加清晰舒适。
 
   【核心功能】
   1. 内置原皮 + 8 套精品皮肤（除原皮外全部支持软卸载与一键恢复）：
@@ -116,7 +112,7 @@ node scripts/pack-store.mjs
      仅申请 storage 单一本地存储权限，仅作用于 mcdev.webapp.163.com，零外部网络请求、零广告、零数据采集。
 
   【免责声明】
-  本扩展为独立第三方开源美化工具，与 Mojang AB、Microsoft Corporation 及网易公司无任何官方关联。
+  本扩展为独立第三方免费界面美化工具，与 Mojang AB、Microsoft Corporation 及网易公司无任何官方关联。
   ```
 - **Search terms（搜索关键词，最多 7 个）**：
   ```text
@@ -131,7 +127,7 @@ node scripts/pack-store.mjs
   ```
 - **Description**：
   ```text
-  MCDevTheme is a lightweight, open-source UI theme manager designed exclusively for the developer portal at mcdev.webapp.163.com.
+  MCDevTheme is a lightweight, free UI theme manager designed exclusively for the developer portal at mcdev.webapp.163.com.
 
   Key Features:
   - 8 Built-in Removable Themes + Native Mode: Block World (voxel style), Minimal Light, Geek Dark (VS Code inspired neutral dark), Cozy Wood, Minimal Industrial, Butter Cookie, Amber Warning, and Spring Festival.
@@ -140,7 +136,7 @@ node scripts/pack-store.mjs
   - Zero Flicker & Full-Page Polish: Applies cached theme tokens at document_start and polishes dashboards, tables, forms, modals, and loading skeletons.
   - Privacy First: Uses only the "storage" permission, runs solely on mcdev.webapp.163.com, makes zero external network requests, and collects no user data.
 
-  Disclaimer: This is an independent third-party open-source styling tool and is not affiliated with, endorsed by, or sponsored by Mojang AB, Microsoft Corporation, or NetEase.
+  Disclaimer: This is an independent third-party source-available styling tool and is not affiliated with, endorsed by, or sponsored by Mojang AB, Microsoft Corporation, or NetEase.
   ```
 
 ---
@@ -172,7 +168,7 @@ Thank you for reviewing MCDevTheme. Please note the following details for verifi
    The "+ 导入" (Import) button only parses local .json files containing CSS custom properties and static CSS rules. Our validator (src/shared/themes.js) strictly blocks scripts, @import, javascript:, expression(), and any external http(s):// URLs.
 
 5. Trademark & Affiliation Disclaimer:
-   This is an independent open-source third-party tool (GPL-3.0) with no official affiliation with Mojang AB, Microsoft Corporation, or NetEase.
+   This is an independent third-party source-available tool (MCDevTheme-NC-SA-1.0, free for all end-users, noncommercial redistribution) with no official affiliation with Mojang AB, Microsoft Corporation, or NetEase.
 
 Thank you!
 ```

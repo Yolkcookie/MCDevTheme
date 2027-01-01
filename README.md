@@ -8,10 +8,10 @@
   <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-2f76c7?style=flat-square">
   <img alt="Manifest" src="https://img.shields.io/badge/Manifest-V3-3c8527?style=flat-square">
   <img alt="Platform" src="https://img.shields.io/badge/Edge%20%7C%20Chrome%20%7C%20Userscript-supported-0078d4?style=flat-square">
-  <img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-c62828?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/License-MCDevTheme--NC--SA--1.0-c62828?style=flat-square">
 </p>
 
-> **免责与非官方声明**：本项目为独立开源社区第三方网页美化工具，仅在本地浏览器中重绘页面视觉样式，**与 Mojang AB、Microsoft Corporation 及网易公司（NetEase）无任何官方从属、授权或合作关系**。所有提及的平台与产品商标归其各自权利人所有。
+> **免责与非官方声明**：本项目为独立第三方网页美化工具，仅在本地浏览器中重绘页面视觉样式，**与 Mojang AB、Microsoft Corporation 及网易公司（NetEase）无任何官方从属、授权或合作关系**。所有提及的平台与产品商标归其各自权利人所有。
 
 ---
 
@@ -92,7 +92,7 @@ node scripts/pack-store.mjs
 ```text
 MCDevTheme/
 ├── manifest.json                 # Manifest V3 扩展清单
-├── LICENSE                       # GNU GPL v3.0 开源协议
+├── LICENSE                       # MCDevTheme-NC-SA-1.0 源码可见非商用同协议共享许可证
 ├── PRIVACY.md                    # 隐私政策（中英双语）
 ├── THEME_SDK.md                  # 开放主题包 SDK v1 规范
 ├── icons/                        # 16 / 32 / 48 / 128 扩展图标
@@ -110,13 +110,14 @@ MCDevTheme/
 
 ---
 
-## 开源协议（License）
+## 许可协议（License）
 
-- **扩展主体源码**采用 **[GNU General Public License v3.0 (GPL-3.0)](LICENSE)** 协议开源：
-  - 您可以自由使用、学习、修改与再分发本项目；
-  - 若您修改本扩展源码并公开发布（包括重新打包上架各类浏览器扩展商店），您**必须同样以 GPL-3.0 开源修改后的完整源码并保留原作者版权声明**；
+- **扩展主体源码**采用 **[MCDevTheme-NC-SA-1.0（源码可见非商用同协议共享许可证 1.0）](LICENSE)** 发布：
+  - ✅ **免费安装自用**：欢迎任何个人、团队或工作室开发者在自己的浏览器中**完全免费安装与日常使用**本扩展；
+  - ✅ **学习与非商用二改**：允许查阅源码、学习与非商用二次开发，但对外分发时必须**保留原作者署名、公开完整未混淆源码、继续沿用本协议**，且**不得冒用原项目名称与图标**；
+  - ❌ **严禁商业利用**：未经作者书面授权，严禁对本扩展及其修改版进行任何形式的售卖、付费群/网盘收费分发、植入广告引流、套壳上架或商业捆绑；
   - 本软件按「现状（AS IS）」提供，不附带任何明示或暗示的担保。
-- **独立主题包特别豁免说明**：用户依据 [THEME_SDK.md](THEME_SDK.md) 独立创作的 `.mcdev-theme.json` 主题配置文件属于独立样式数据作品，其著作权完全归主题作者本人所有，作者可自由选择任意协议公开或分享，不受本扩展主体 GPL-3.0 协议的传染约束。
+- **独立主题包特别豁免说明**：用户依据 [THEME_SDK.md](THEME_SDK.md) 独立创作的 `.mcdev-theme.json` 主题配置文件属于独立样式数据作品，其著作权完全归主题作者本人所有，作者可自由选择任意协议公开或分享，**不受本扩展主体非商用及同协议共享条款的传染约束**。
 
 ---
 
