@@ -8,10 +8,10 @@
 
 本项目最终采用专属中英双语源码可见非商用协议 **[MCDevTheme-NC-SA-1.0](../LICENSE)**，精准兼顾「防倒卖套壳」与「不误伤普通/工作室开发者」：
 
-- **欢迎免费自用**：明确允许个人、团队及工作室开发者在自有浏览器中完全免费安装使用，日常访问平台不属于被禁止的商业利用；
-- **严禁对软件本身牟利**：禁止售卖、付费群/网盘收费分发、植入广告引流、套壳上架或商业捆绑；
-- **强传染开源 + 品牌保留**：允许学习与非商用二改分发，但必须完整公开源码、沿用本协议、保留署名并更换名称与图标；
-- **独立主题包豁免**：社区创作者按 [THEME_SDK.md](../THEME_SDK.md) 独立编写的 `.mcdev-theme.json` 主题包完全归作者本人所有，不受本协议传染限制；
+- **人人免费使用与工作室内部修改自用**：明确允许个人、团队及工作室在自有浏览器中免费使用（含隐私遮罩录屏/直播），并允许个人或工作室自行修改后在内部成员间免费部署自用且无须对外公开源码；
+- **严禁商业贩卖与募集打赏**：禁止任何直接或变相售卖、付费群/拉新网盘分发、植入广告引流、套壳上架、对外有偿捆绑，以及任何形式的打赏/赞赏/捐赠变现；
+- **对外分发强传染开源 + 品牌保留**：对外公开发布修改版本时，必须完整公开未混淆源码、沿用本协议、保留署名并更换显著不同的项目名称与辨识标识；
+- **独立主题包完全豁免**：社区创作者按 [THEME_SDK.md](../THEME_SDK.md) 编写或参考改写 `.mcdev-theme.json` 制作的独立主题包，只要不含扩展主体程序代码，完全自由处置，不受本协议非商用与同协议共享限制；
 - **Edge 商店 100% 合规**：Microsoft Edge Add-ons 商店允许 Source-Available 协议免费上架，且协议内已附完整英文版便于海外审核员核验。
 
 ---
@@ -26,9 +26,9 @@ node scripts/build-userscript.mjs
 node scripts/pack-store.mjs
 ```
 
-执行后会在 `dist/` 生成纯净扩展压缩包：`dist/MCDevTheme-edge-store-v1.0.0.zip`（**仅含** `manifest.json`、`icons/`、`src/`、`LICENSE`，自动排除了 `dist/` 油猴脚本、`scripts/`、`themes/`、`docs/` 等容易触发误报的文件）。
+执行后会在 `dist/` 生成纯净扩展压缩包：`dist/MCDevTheme-edge-store-v1.0.3.zip`（**仅含** `manifest.json`、`icons/`、`src/`、`LICENSE`，自动排除了 `dist/` 油猴脚本、`scripts/`、`themes/`、`docs/` 等容易触发误报的文件）。
 
-### 2. 准备 GitHub 与 Gitee 独立开源仓库
+### 2. 准备 GitHub 与 Gitee 公开源码仓库
 1. 正式提审前请确保 GitHub（`https://github.com/Yolkcookie/MCDevTheme`）与 Gitee（`https://gitee.com/Yolkcookie/mcdev-theme`）仓库已设为**公开（Public）**，以便商店审核员正常访问隐私政策页面：
    - GitHub 主页：`https://github.com/Yolkcookie/MCDevTheme`
    - Gitee 主页：`https://gitee.com/Yolkcookie/mcdev-theme`
@@ -54,10 +54,10 @@ node scripts/pack-store.mjs
 ---
 
 ### 步骤 1：Packages（上传扩展包）
-- 上传刚才生成的 `dist/MCDevTheme-edge-store-v1.0.0.zip`。
+- 上传刚才生成的 `dist/MCDevTheme-edge-store-v1.0.3.zip`。
 - 系统会自动解析 `manifest.json`，核对显示：
   - 名称：`MCDevTheme - 开发者平台主题管理器`
-  - 版本：`1.0.0`
+  - 版本：`1.0.3`
   - 权限：`storage`
   - 主机匹配：`https://mcdev.webapp.163.com/*`
 
@@ -65,7 +65,7 @@ node scripts/pack-store.mjs
 
 ### 步骤 2：Properties（属性配置）
 - **Category（分类）**：选择 **`Productivity`（效率工具）** 或 **`Developer tools`（开发者工具）**（推荐 **Developer tools**）。
-- **Privacy policy URL（隐私政策网址）**：填写你开源仓库里的 `PRIVACY.md` 公网链接：  
+- **Privacy policy URL（隐私政策网址）**：填写你公开源码仓库里的 `PRIVACY.md` 公网链接：  
   `https://github.com/Yolkcookie/MCDevTheme/blob/main/PRIVACY.md`
 - **Website URL（官网网址）**：`https://github.com/Yolkcookie/MCDevTheme`
 - **Support contact / URL（支持链接）**：`https://github.com/Yolkcookie/MCDevTheme/issues`

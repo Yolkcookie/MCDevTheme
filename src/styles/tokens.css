@@ -6,6 +6,13 @@
    4. 木纹     (family=wood)    : 手绘卡通横向木纹慵懒家居风
    ========================================================================== */
 
+/* 原皮（暂停美化或未启用主题时）隐私色块首帧默认令牌：基于原站深黑灰表面 #262423 / #171615 精确提亮 5% */
+html {
+  --mcdev-privacy-mask: #33312f;
+  --mcdev-privacy-mask-sunken: #242321;
+  --mcdev-privacy-mask-header: #33312f;
+}
+
 /* 1. OreUI（官方 Bedrock 标准风格） */
 html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] {
   color-scheme: dark;
@@ -22,6 +29,9 @@ html[data-mcdev-enabled="true"][data-mcdev-theme="oreui"] {
   --mcdev-bg-surface-hover: #58585a;
   --mcdev-bg-surface-sunken: #313233;
   --mcdev-bg-surface-deep: #242425;
+  --mcdev-privacy-mask: #555657;
+  --mcdev-privacy-mask-sunken: #434445;
+  --mcdev-privacy-mask-header: #f4f5f6;
   --mcdev-bg-overlay: rgba(0, 0, 0, 0.72);
   --mcdev-loading-bg: rgba(30, 30, 31, 0.62);
 
@@ -176,6 +186,9 @@ html[data-mcdev-enabled="true"][data-mcdev-theme="snow"] {
   --mcdev-bg-surface-hover: #eaf0f8;
   --mcdev-bg-surface-sunken: #f3f6fa;
   --mcdev-bg-surface-deep: #e2e8f2;
+  --mcdev-privacy-mask: #f2f2f2;
+  --mcdev-privacy-mask-sunken: #e1e9f3;
+  --mcdev-privacy-mask-header: #f2f2f2;
   --mcdev-bg-overlay: rgba(15, 23, 42, 0.36);
   --mcdev-loading-bg: rgba(255, 255, 255, 0.78);
 
@@ -327,6 +340,9 @@ html[data-mcdev-enabled="true"][data-mcdev-theme="cool-dark"] {
   --mcdev-bg-surface-hover: #2f2f31;
   --mcdev-bg-surface-sunken: #1e1e1e;
   --mcdev-bg-surface-deep: #141414;
+  --mcdev-privacy-mask: #323233;
+  --mcdev-privacy-mask-sunken: #2b2b2b;
+  --mcdev-privacy-mask-header: #323233;
   --mcdev-bg-overlay: rgba(0, 0, 0, 0.65);
   --mcdev-loading-bg: rgba(24, 24, 24, 0.72);
 
@@ -482,6 +498,9 @@ html[data-mcdev-enabled="true"][data-mcdev-theme="warm-wood"] {
   --mcdev-bg-surface-hover: #efe4d2;
   --mcdev-bg-surface-sunken: #f4ece0;
   --mcdev-bg-surface-deep: #eadec9;
+  --mcdev-privacy-mask: #fff5e0;
+  --mcdev-privacy-mask-sunken: #fbf8f3;
+  --mcdev-privacy-mask-header: #f8eedb;
   --mcdev-bg-overlay: rgba(58, 40, 22, 0.36);
   --mcdev-loading-bg: rgba(255, 253, 249, 0.84);
 

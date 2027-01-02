@@ -8,6 +8,7 @@ Copyright (c) 2026 Yolkcookie
 
 > 本许可证属于「源码可见（Source-Available）」许可协议，并非 OSI（Open Source Initiative）或 FSF 定义的传统自由开源许可证。
 > This is a Source-Available License, not an OSI-approved or FSF-defined open source license.
+> 官方源码仓库 / Official Repository: https://github.com/Yolkcookie/MCDevTheme
 
 ---
 
@@ -15,119 +16,186 @@ Copyright (c) 2026 Yolkcookie
 
 ### 第一条 术语定义
 
-1. **「本软件」**：指版权持有人（Yolkcookie）发布的 MCDevTheme 扩展及配套用户脚本的全部源代码、样式表、构建脚本、静态资源、图标与文档，不包含下文第六条明确豁免的「独立主题包」。
+1. **「本软件」**：指版权持有人（Yolkcookie）发布的 MCDevTheme 扩展及配套用户脚本的全部源代码、样式表、构建脚本、原创静态资源与文档。本软件**不包含**第三方原有商标或图形素材，亦不包含下文第六条明确豁免的「独立主题包」。
 2. **「修改版本」**：指基于本软件进行修改、删改、翻译、重构、合并、重新打包或衍生形成的任何作品或发行包。
 3. **「完整源代码」**：指便于开发者阅读与修改的首选源码形式，包括全部前端源码、样式文件、构建脚本与可复现的打包说明（不含仅提供压缩混淆产物或二进制包的情形）。
-4. **「分发」**：指向版权持有人以外的第三方提供本软件或修改版本副本的行为，包括但不限于网盘/社群传输、代码仓库托管、浏览器扩展商店上架、网站下载或嵌入其他软件/服务中对外提供。
-5. **「终端自用」**：指自然人、自由职业者、独立团队、游戏工作室或企业开发者，在自有设备上免费安装并直接使用本软件来美化或浏览目标网页（`mcdev.webapp.163.com`）的行为。
-6. **「商业利用」**：指任何直接或间接以本软件或其修改版本本身作为盈利工具、交易标的、付费权益或商业引流手段的行为，具体边界见第三条。
+4. **「内部自用」**：指自然人、自由职业者、独立团队、游戏工作室或企业开发者，在自有设备上免费安装和使用本软件或自行修改版本，以及在同一组织或工作室内部成员之间免费部署、共享和使用本软件或内部修改版本，用于美化、增强界面交互、隐私遮罩或浏览目标网页（包括但不限于 `mcdev.webapp.163.com` 及本软件后续支持的其他目标站点）的行为，以及在此过程中产生的页面截图、录屏、直播或演示。
+5. **「对外分发」**：指将本软件或修改版本的副本提供给个人或同一组织/工作室以外的任意第三方的行为，包括但不限于网盘/社群传输、公开代码仓库发布、浏览器扩展商店上架、网站下载或嵌入其他软件/服务中对外提供。同一组织/工作室内部成员之间为「内部自用」而进行的非公开共享，不构成本许可证下的「对外分发」。
+6. **「商业利用」**：指任何直接或间接以本软件或其修改版本本身作为盈利工具、交易标的、付费权益、募集打赏载体或强制引流变现手段的行为，具体边界见第三条。
 
 ### 第二条 授予的权利
 
 在严格遵守本许可证全部条款的前提下，版权持有人授予您全球范围、免版税、非独占、不可再许可（仅按本许可证继续传递）的以下权利：
 
-1. **免费终端自用**：允许任何个人、工作室或企业开发者免费下载、安装并在日常工作或学习中使用本软件。**在自有浏览器中免费使用本软件浏览或管理目标平台，不属于被禁止的商业利用。**
-2. **查看与学习**：允许阅读、研究、编译和本地调试本软件的源代码。
-3. **非商用修改与分发**：允许为非商业目的修改本软件，并按第四条要求公开分发原版或修改版本。
+1. **人人免费使用**：允许任何个人、自由职业者、团队、游戏工作室或企业开发者免费下载、安装并实施「内部自用」。**在自有浏览器中免费使用本软件或内部修改版本浏览、管理目标平台，或开启隐私遮罩进行截图、录屏、直播演示，均明确允许，不属于被禁止的商业利用。**
+2. **查看、学习与内部修改**：允许阅读、研究、编译、本地调试并修改本软件。**个人或组织（含游戏工作室与企业）可自行修改本软件（包括由内部雇员为自身使用而修改），并在个人设备或同一组织/工作室内部成员之间免费部署与使用该修改版本，无须向外界公开内部修改版本的源代码，亦无须更名**，但严禁对外销售、有偿提供或转为对外闭源分发。
+3. **非商用对外分发**：允许为非商业目的对外分发本软件原版或修改版本，但仅在发生「对外分发」行为时，须严格履行第四条与第五条对应的全部义务。
 
-### 第三条 严禁商业利用（红线条款）
+### 第三条 严禁商业利用与打赏变现（红线条款）
 
-未经版权持有人另行签署书面商业授权，任何个人或组织均**不得**对本软件或任何修改版本实施商业利用，包括但不限于：
+未经版权持有人另行签署书面商业授权，任何个人或组织均**不得**对本软件或任何修改版本实施商业利用或变现，包括但不限于：
 
-1. 直接或间接售卖、出租本软件或修改版本（含代安装收费、付费网盘链接、付费社群/会员站/知识星球门槛分发、积分兑换售卖等）；
-2. 在本软件或修改版本中植入广告、推广链接、导流弹窗、统计变现、赞助强制解锁或任何付费功能墙；
-3. 将本软件或修改版本套壳、改名后以商业产品或盈利性插件形式上架浏览器扩展商店、软件市场或第三方平台；
-4. 将本软件作为付费技术支持、有偿定制套餐、商业软件套件或营利性 SaaS / 云托管服务的一部分对外销售或捆绑营利；
-5. 其他以本软件本身直接或间接牟取经济利益、商业流量或竞争优势的行为。
+1. **直接或变相售卖**：直接或间接售卖、出租、转卖本软件或修改版本，包括在闲鱼、淘宝、拼多多、发卡网、爱发电、面包多或其他电商/数字商品平台挂售，或以代安装费、整理费、打包费、网盘维护费、售后费、付费社群、会员门槛、加群审核费、积分兑换等任何名义直接或间接收费；
+2. **严禁募集打赏与捐赠**：以本软件或修改版本名义募集任何形式的赞赏、打赏、众筹或捐赠收益，无论是否设置强制解锁或功能限制（包括但不限于在修改版本界面、发布页、说明文档或分发社群中附带赞赏码、收款码、打赏链接、爱发电/Buy Me a Coffee 等变现或打赏入口）；
+3. **植入广告与付费墙**：在本软件或修改版本中植入广告、推广链接、导流弹窗、统计变现、赞助解锁或任何付费功能墙；
+4. **下载环节流量变现**：通过收益型/拉新型网盘、广告跳转短链、强制关注公众号/加群/完成任务解锁下载等任何变相引流或返佣渠道分发本软件或修改版本；
+5. **套壳上架与有偿捆绑**：将本软件或修改版本套壳、改名后以商业产品或营利插件形式上架浏览器扩展商店、软件市场或第三方平台；或将本软件及其修改版本作为面向第三方的有偿定制、付费技术支持、商业软件套件、营利性 SaaS/云托管服务的一部分对外销售或捆绑营利（同一组织内部雇员为该组织自身内部使用而进行的修改不受此限）；
+6. **其他商业化牟利行为**：其他以本软件或修改版本本身作为交易标的、收费门槛或商业变现工具牟取经济利益的行为。
 
-如需商业合作或商业授权，请通过官方仓库联系版权持有人另行协商。
+正常免费的使用评测、教学文章或视频推荐（仅分享官方仓库或符合本协议的免费无门槛分发链接，未冒充官方且未借本软件收费或募集打赏），以及第二条明确允许的内部自用与页面截图/录屏/直播演示，**不属于**被禁止的商业利用。
 
-### 第四条 分发与修改义务（署名 + 强传染同协议开源）
+如需商业合作或单独商业授权，请通过官方源码仓库（`https://github.com/Yolkcookie/MCDevTheme`）联系版权持有人另行协商。
 
-无论您分发的是本软件原版还是修改版本，均须同时履行以下全部义务：
+### 第四条 对外分发义务（署名 + 强传染同协议共享）
 
-1. **保留版权与协议**：在分发包与仓库根目录中完整保留本许可证文本及原作者版权声明（`Copyright (c) 2026 Yolkcookie`）。
-2. **公开完整源代码**：向所有接收者免费、无门槛地提供对应版本的完整未混淆源代码与构建说明；不得仅分发打包后的扩展压缩包、混淆脚本或闭源衍生品。
-3. **同协议共享（Copyleft）**：任何修改版本在对外分发时，**必须继续采用本许可证（MCDevTheme-NC-SA-1.0）发布**，不得替换为闭源协议、允许商用的宽松协议或附加任何限制接收者合法权利的额外条件。
-4. **显著变更标识**：修改版本必须在文档及可见界面（如说明页或关于信息）中清晰标明：
-   - 本版本属于非官方修改版本；
-   - 修改者名称与修改日期；
-   - 修改内容的简要说明及完整源代码公开地址。
+仅当您实施「对外分发」时，须按分发内容履行对应义务：
 
-### 第五条 名称、图标与品牌保留
+1. **原样对外转发未修改的官方原版**（如转发官方扩展压缩包或单文件用户脚本）：
+   - 必须保持完全免费、无门槛且不附加任何商业或打赏入口；
+   - 完整保留原作者版权声明（`Copyright (c) 2026 Yolkcookie`）、本许可证文本或标识，并附带官方源码仓库地址（`https://github.com/Yolkcookie/MCDevTheme`）。
+2. **对外分发任何修改版本**，须同时履行以下全部义务：
+   - **保留版权与协议**：在分发包与公开源码仓库根目录中完整保留本许可证文本及原作者版权声明（`Copyright (c) 2026 Yolkcookie`）；
+   - **公开完整源代码**：向所有接收者免费、无门槛地提供对应修改版本的完整未混淆源代码与可复现构建说明，不得仅分发打包后的扩展压缩包、混淆脚本或闭源衍生品；
+   - **同协议共享（Copyleft）**：任何对外分发的修改版本**必须继续采用本许可证（MCDevTheme-NC-SA-1.0）发布**，不得替换为闭源协议、允许商用的宽松协议或附加任何限制接收者合法权利的额外条件；
+   - **显著变更标识**：在分发说明（如 README、发布页或商店描述）及可见界面（如有）中清晰标明本版本属于非官方修改版本、修改者名称、修改日期、修改内容简要说明及完整源代码公开地址。
 
-本许可证**不授予**您使用本软件原项目名称（`MCDevTheme`、`MCDevTheme - 开发者平台主题管理器`）、专属图标、Logo 或官方身份标识的权利（第四条要求的版权溯源署名除外）。
+### 第五条 项目名称、官方身份与第三方素材说明
 
-任何修改版本在公开发布或提交至扩展商店时，必须更换显著不同的名称与图标，不得明示或暗示其为原作者官方版本或受原作者背书。
+1. **项目名称与官方身份保留**：本许可证**不授予**您使用本软件原项目名称（`MCDevTheme`、`MCDevTheme - 开发者平台主题管理器`）或原作者官方身份标识的权利（第四条要求的版权溯源署名除外）。
+2. **修改版本更名要求**：任何对外公开发布或提交至扩展商店的修改版本，必须更换显著不同的项目名称与辨识标识，不得明示或暗示其为原作者官方版本或受原作者背书。仅为学习研究或向官方仓库提交代码贡献（Pull Request）而托管的公开源码分支（Fork），且不作为独立发行包或商店扩展对外发布推广的，不受强制更名限制。
+3. **第三方素材权属**：本软件中可能包含或引用的第三方图形、标识或商标资源归其各自权利人所有。本许可证不声称对该等第三方素材享有著作权，亦不就任何第三方素材授予额外授权。
 
-### 第六条 独立主题包特别豁免（Theme Pack SDK v1）
+### 第六条 独立主题包完全豁免
 
-为鼓励社区自由创作个性化皮肤，特此明确豁免：
+为充分鼓励社区自由创作与分享个性化皮肤，特此完全放宽并豁免：
 
-- 第三方依据 `THEME_SDK.md` 规范独立编写的 `.mcdev-theme.json` 主题配置文件及其独创的配色方案、静态贴图资产，只要不包含本软件主体源码，即视为独立样式数据作品；
-- 该类独立主题包的著作权**完全归主题创作者本人所有**，创作者可自由选择任意许可协议公开、分享或处置，**不受本许可证非商用条款与同协议共享（Copyleft）条款的传染约束**。
+- 任何依据本软件主题包规范（如 `THEME_SDK.md`）独立编写，或参考、改写本软件随附主题配置示例（`.mcdev-theme.json`）制作的独立主题包文件及其配色方案、样式令牌、扩展样式与贴图资产，只要**不包含本软件主体程序代码**（扩展运行脚本、用户脚本主体、调色板与隐私防护核心引擎及构建脚本），均视为独立样式数据作品；
+- 创作者可完全自由地使用、修改、公开、分享或按任意许可协议处置该类独立主题包（包括自行决定是否用于商业用途），**不受本许可证非商用条款与同协议共享（Copyleft）条款的任何限制**；
+- 本豁免不涵盖将本软件主体程序代码打包捆绑售卖的行为，亦不得冒充原作者官方发布。
 
-### 第七条 有限专利许可与专利反诉终止
+### 第七条 外部贡献条款
+
+除非另有明确书面约定，您通过 Pull Request、补丁（Patch）、Issue 或其他渠道主动向官方源码仓库提交的任何代码、样式、资源或文档贡献，即视为您确认对该贡献拥有合法授权，并向版权持有人授予全球范围、永久、免版税、不可撤销、可再许可的著作权及必要专利许可，允许版权持有人按本许可证或后续更新的许可证版本复制、修改、发布、维护该贡献，以及将其纳入版权持有人另行授予的商业许可之中。
+
+### 第八条 有限专利许可与专利反诉终止
 
 在遵守本许可证的前提下，版权持有人授予您行使第二条权利所必需的有限、非独占、免版税专利许可（仅限本软件本身必然涉及的专利范围）。若您或您控制的实体就本软件提起任何专利侵权诉讼或反诉，您依据本许可证获得的全部授权（含著作权与专利许可）自起诉之日起自动终止。
 
-### 第八条 违约终止与改正机会
+### 第九条 违约终止与改正机会
 
-任何违反本许可证条款的行为将导致您在本许可证下获得的全部授权立即终止。
+任何违反本许可证条款的行为将导致您在本许可证下获得的全部授权立即自动终止：
 
-- 若属**首次且非故意**违约，且您在收到版权持有人书面通知后 **15 个自然日内**彻底停止违约行为、撤下违规分发并消除影响的，您的非商用使用与分发授权可自动恢复；
-- 若属故意违约（如明知禁止仍收费倒卖、植入广告或闭源套壳上架）、重复违约或逾期未改正，授权永久终止，版权持有人保留依法追究法律责任的权利。
+- 若属**首次且非故意**违约（例如疏漏署名或未同步公开修改版源码地址），且您在收到版权持有人书面通知后 **15 个自然日内**彻底停止违约行为、撤下违规分发并消除影响的，您的合法使用与非商用分发授权可自动恢复；
+- 若属**故意违约**（例如明知禁止仍收费倒卖、募集打赏、植入广告/拉新引流或闭源套壳上架）、重复违约或逾期未改正，您的全部授权永久终止，版权持有人保留依法追究民事及其他法律责任的权利。
 
-### 第九条 无担保声明、责任限制与非官方免责
+### 第十条 无担保声明、责任限制与非官方免责
 
 1. **按现状提供（AS IS）**：本软件按「现状」提供，不附带任何明示或默示担保，包括但不限于适销性、特定用途适用性、持续可用性、不侵权或对目标网页未来改版的持续兼容性保证。
 2. **责任限制**：在适用法律允许的最大范围内，版权持有人及贡献者不对因下载、安装、使用、修改或无法使用本软件而产生的任何直接、间接、附带、特殊或后果性损失承担赔偿责任。
 3. **非官方声明**：本软件为独立第三方网页界面样式工具，与 Mojang AB、Microsoft Corporation 及网易公司（NetEase）无任何官方从属、授权、赞助或合作关系。
 
-### 第十条 接受条款与语言效力
+### 第十一条 接受条款、权利保留、适用法律与语言效力
 
-您下载、安装、复制、修改或分发本软件的任何行为，即视为您已完整阅读、理解并同意受本许可证全部条款约束。本许可证附有英文版本供国际社区与扩展商店审核参考；如中英文条款存在任何理解差异，以中文正文为准。
+1. **接受条款**：您下载、安装、复制、修改或对外分发本软件的任何行为，即视为您已完整阅读、理解并同意受本许可证全部条款约束。
+2. **未尽权利保留**：除本许可证明确授予的权利外，版权持有人保留本软件相关的其他一切权利。
+3. **条款可分割性**：若本许可证的任一条款被有管辖权的法院认定为无效或不可执行，该条款应在法律允许的最大范围内作最接近原意的解释或删除，不影响其余条款的完整效力。
+4. **适用法律**：本许可证的订立、解释、履行及争议解决适用中华人民共和国法律（不含法律冲突规范）。
+5. **语言效力**：本许可证附有对等英文版本供国际社区、扩展商店审核及跨境维权参考；如中英文文本存在任何理解差异，以中文正文为准。
 
 ---
 
-## English Version (For International Users & Store Review)
+## English Version (Binding Reference Equal in Structure; Chinese Text Prevails)
 
 MCDevTheme - Developer Portal Theme Manager  
-Copyright (c) 2026 Yolkcookie
+Copyright (c) 2026 Yolkcookie  
+Official Repository: https://github.com/Yolkcookie/MCDevTheme
 
-This license (**MCDevTheme-NC-SA-1.0**) is a **Source-Available Noncommercial Copyleft License**. It is not an OSI-approved open source license.
+This license (**MCDevTheme-NC-SA-1.0**) is a **Source-Available Noncommercial Copyleft License**. It is not an OSI-approved or FSF-defined open source license.
 
-1. **Permitted Free End-Use (Including Individual & Studio Developers)**  
-   Any individual, freelancer, independent team, studio, or company is granted a free, worldwide, non-exclusive license to install and use this Software locally in their browser to style and view the target portal (`mcdev.webapp.163.com`). **Routine local usage by developers or studios in their own browsers is explicitly permitted and is NOT considered prohibited commercial exploitation.**
+### Section 1. Definitions
 
-2. **Permitted Study & Noncommercial Modification / Redistribution**  
-   You may inspect, study, modify, build, and redistribute the Software or modified versions for noncommercial purposes, provided you strictly comply with Section 4 below.
+1. **"Software"** means all source code, stylesheets, build scripts, original static assets, and documentation of the MCDevTheme browser extension and companion userscript published by the Copyright Holder (Yolkcookie). The Software does **not** include pre-existing third-party trademarks or graphical assets, nor does it include standalone "Independent Theme Packs" exempted under Section 6.
+2. **"Modified Version"** means any work or package created by modifying, adapting, translating, refactoring, merging, repackaging, or deriving from the Software.
+3. **"Complete Source Code"** means the preferred form of the work for making modifications, including all front-end source code, stylesheets, build scripts, and reproducible build instructions (excluding minified/obfuscated artifacts or packaged binaries alone).
+4. **"Internal Self-Use"** means free installation and use of the Software or a Modified Version by any individual, freelancer, independent team, game studio, or enterprise on their own devices, as well as free private deployment and sharing of the Software or an internal Modified Version solely among members of the same organization or studio, for styling, UI enhancement, privacy masking, or browsing target web portals (including without limitation `mcdev.webapp.163.com` and any other sites supported by the Software in the future), together with screenshots, screen recordings, livestreams, or demonstrations created in the course of such use.
+5. **"External Distribution"** means making copies of the Software or a Modified Version available to any third party outside the individual or the same organization/studio, including without limitation via cloud drives, group chats, public repositories, browser extension stores, download websites, or embedding in other software/services. Private sharing strictly within the same organization/studio for Internal Self-Use does **not** constitute External Distribution.
+6. **"Commercial Exploitation"** means any direct or indirect use of the Software or a Modified Version itself as a monetization vehicle, item of commerce, paid benefit, tipping/donation solicitation medium, or gated traffic-monetization funnel, as specified in Section 3.
 
-3. **Prohibited Commercial Exploitation**  
-   Without a separate written commercial license from the copyright holder, you may **NOT** commercially exploit the Software or any modified version, including without limitation:
-   - Selling, renting, paywalling, or distributing the Software/modifications for fees, paid memberships, or paid bundles;
-   - Injecting advertisements, referral tracking, monetization scripts, or paid feature locks;
-   - Rebranding, repackaging, or publishing the Software or derivatives as commercial products/extensions on any store or platform;
-   - Bundling the Software into paid support packages, commercial SaaS/hosted services, or commercial lead-generation funnels.
+### Section 2. Grant of Rights
 
-4. **Share-Alike (Copyleft) & Source Disclosure Requirements**  
-   Whenever you redistribute the original Software or any modified version, you MUST:
-   - Retain this complete License text and copyright notice (`Copyright (c) 2026 Yolkcookie`);
-   - Provide complete, un-obfuscated source code and build instructions freely to all recipients;
-   - License any distributed modified version strictly under this same **MCDevTheme-NC-SA-1.0** license without additional restrictions;
-   - Clearly label modified versions as unofficial modifications with modifier name, modification date, change summary, and public source URL.
+Subject to strict compliance with all terms of this License, the Copyright Holder grants you a worldwide, royalty-free, non-exclusive, non-sublicensable (except by passing on this License verbatim) license to:
 
-5. **Brand & Name Reservation**  
-   No rights are granted to use the original project name (`MCDevTheme`), logos, or icons except for required attribution. Redistributed modified versions must use a distinct name and icon to avoid confusion with the official release.
+1. **Free Use for Everyone**: Download, install, and engage in Internal Self-Use completely free of charge. **Routine local browser use of the Software or an internal Modified Version by individuals, studios, or companies—including using privacy masking for screenshots, recordings, livestreams, or demos—is explicitly permitted and is NOT prohibited Commercial Exploitation.**
+2. **Study and Internal Modification**: Read, study, build, debug, and modify the Software. **Individuals and organizations (including studios and enterprises) may modify the Software (including modifications performed by internal employees for organizational self-use) and privately deploy or share such Modified Versions strictly within the same organization or studio without being required to publicly disclose source code or rename the project**, provided it is never sold, offered for a fee, or externally distributed in closed-source form.
+3. **Noncommercial External Distribution**: Externally distribute the original Software or Modified Versions strictly for noncommercial purposes, provided that any External Distribution fully complies with Sections 4 and 5.
 
-6. **Special Exemption for Independent Theme Packs (Theme Pack SDK v1)**  
-   Standalone `.mcdev-theme.json` theme configuration files and original static assets created independently under `THEME_SDK.md` (without incorporating this Software's source code) remain the sole property of their respective authors and are **explicitly exempt** from the Noncommercial and Share-Alike obligations of this License.
+### Section 3. Prohibition of Commercial Exploitation & Monetization (Red Lines)
 
-7. **Patent Grant, Termination & Cure Period**  
-   A limited patent license is granted solely for permitted use of the Software and terminates automatically upon patent litigation against the Software. Any violation terminates your rights immediately; first-time unintentional breaches may be cured within 15 calendar days of written notice.
+Without a separate written commercial license signed by the Copyright Holder, no person or entity may engage in Commercial Exploitation or monetization of the Software or any Modified Version, including without limitation:
 
-8. **No Warranty, Limitation of Liability & Non-Affiliation**  
-   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE. This Software is an independent third-party UI tool and is not affiliated with, endorsed by, or sponsored by Mojang AB, Microsoft Corporation, or NetEase.
+1. **Direct or Disguised Sales**: Selling, renting, or reselling the Software or Modified Versions directly or indirectly—including listings on e-commerce or digital goods marketplaces, or charging fees disguised as installation fees, packaging/curation fees, cloud-storage maintenance fees, support fees, paid group/membership paywalls, entry review fees, or point-redemption barriers;
+2. **No Tipping, Donations, or Crowdfunding**: Soliciting any tips, donations, sponsorships, or crowdfunding in connection with the Software or any Modified Version, regardless of whether features are locked behind payment (including placing QR donation codes, tip jars, Afdian, Buy Me a Coffee, Patreon, or similar monetization links inside a Modified Version's UI, release page, documentation, or distribution channel);
+3. **Ads and Paywalls**: Injecting advertisements, affiliate/referral links, promotional popups, monetization telemetry, sponsor-gated unlocks, or paid feature walls into the Software or any Modified Version;
+4. **Download-Gated Traffic Monetization**: Distributing the Software or any Modified Version through pay-per-download/commission cloud drives, ad-interstitial short links, or mandatory follow/join/task gates to unlock downloads;
+5. **Commercial Rebranding & Paid Bundling**: Repackaging or rebranding the Software or a Modified Version as a commercial product or monetized extension on any store or platform; or selling/bundling it as part of third-party paid customization, paid technical support, commercial software suites, or for-profit SaaS/hosted services (modifications by internal employees strictly for their own organization's Internal Self-Use are not prohibited);
+6. **Other Commercial Profiteering**: Any other use of the Software or a Modified Version itself as an item of sale, paywall, or revenue-generating instrument.
 
-9. **Governing Language**  
-   By using, modifying, or distributing this Software, you agree to these terms. In the event of any discrepancy between the Chinese and English texts, the Chinese version shall prevail.
+Genuine free reviews, tutorials, articles, or videos (sharing only the official repository or compliant free, ungated links without impersonating the author or soliciting payments/tips for the Software), as well as Internal Self-Use and screenshots/recordings/livestreams permitted under Section 2, are **NOT** prohibited Commercial Exploitation.
+
+For commercial licensing inquiries, contact the Copyright Holder via the Official Repository (`https://github.com/Yolkcookie/MCDevTheme`).
+
+### Section 4. External Distribution Obligations (Attribution + Share-Alike Copyleft)
+
+Whenever you perform External Distribution, you must satisfy the applicable obligations below:
+
+1. **Verbatim Redistribution of the Unmodified Official Release** (e.g., forwarding an official extension package or single-file userscript):
+   - Must remain completely free, ungated, and free of any commercial or tipping links;
+   - Must retain the original copyright notice (`Copyright (c) 2026 Yolkcookie`), this License text or identifier, and a clear link to the Official Repository (`https://github.com/Yolkcookie/MCDevTheme`).
+2. **External Distribution of Any Modified Version** must simultaneously fulfill all of the following:
+   - **Retain Copyright & License**: Keep this complete License text and copyright notice (`Copyright (c) 2026 Yolkcookie`) in the distribution package and root of the public source repository;
+   - **Disclose Complete Source Code**: Freely provide Complete Source Code (un-obfuscated) and reproducible build instructions for that exact Modified Version to all recipients without paywalls or gates; distributing only packaged archives, obfuscated scripts, or closed-source binaries is prohibited;
+   - **Share-Alike (Copyleft)**: License the externally distributed Modified Version strictly under this same **MCDevTheme-NC-SA-1.0** license, without switching to a closed-source or permissive commercial license or adding extra restrictions on recipients' rights;
+   - **Prominent Modification Notice**: Clearly state in distribution documentation (e.g., README, release page, or store listing) and any visible UI notice that it is an unofficial modification, including the modifier's name, modification date, brief summary of changes, and public source URL.
+
+### Section 5. Project Name, Official Identity & Third-Party Assets
+
+1. **Name & Official Identity Reservation**: This License grants **no** rights to use the original project names (`MCDevTheme`, `MCDevTheme - 开发者平台主题管理器`) or the Copyright Holder's official identity markers, except as required for attribution under Section 4.
+2. **Renaming Requirement**: Any Modified Version published externally or submitted to an extension store must use a distinctly different project name and identifying visual branding, and must not state or imply that it is an official release or endorsed by the Copyright Holder. Public source forks hosted solely for study or submitting Pull Requests to the Official Repository—and not published or promoted as standalone releases or store extensions—are exempt from mandatory renaming.
+3. **Third-Party Assets**: Any pre-existing third-party graphics, icons, logos, or trademarks that may appear in or be referenced by the Software remain the property of their respective owners. This License claims no copyright over such third-party materials and grants no rights thereto.
+
+### Section 6. Full Exemption for Independent Theme Packs
+
+To encourage open community creation and sharing of custom skins, the following are fully exempted:
+
+- Any standalone `.mcdev-theme.json` theme pack (including its color palette, CSS tokens, extra CSS, and static image assets) written independently under the Software's Theme Pack specification (e.g., `THEME_SDK.md`) or created by adapting the bundled theme configuration templates, provided it does **not** incorporate the Software's core program code (extension scripts, userscript runtime, color-picker/privacy engines, or build scripts), is treated as an independent styling data work;
+- Creators are completely free to use, modify, publish, share, or dispose of such Independent Theme Packs under any license of their choice (including deciding whether to use or distribute them commercially), **entirely free from the Noncommercial and Share-Alike obligations of this License**;
+- This exemption does not permit bundling or selling the Software's core program code, nor impersonating an official release by the Copyright Holder.
+
+### Section 7. Contributions
+
+Unless expressly agreed otherwise in writing, any code, stylesheet, asset, or documentation contribution intentionally submitted by you to the Official Repository (via Pull Request, patch, issue, or other channel) represents your confirmation that you have the legal right to submit it, and grants the Copyright Holder a worldwide, perpetual, royalty-free, irrevocable, sublicensable copyright and necessary patent license to reproduce, modify, distribute, maintain, relicense under future versions of this License, and include such contribution in separate commercial licenses granted by the Copyright Holder.
+
+### Section 8. Limited Patent Grant & Patent Retaliation
+
+Subject to compliance with this License, the Copyright Holder grants you a limited, non-exclusive, royalty-free patent license solely to the extent necessary to exercise the rights granted in Section 2. If you or any entity controlled by you initiates patent infringement litigation or a counterclaim against the Software, all licenses granted to you under this License (both copyright and patent) terminate automatically as of the filing date.
+
+### Section 9. Termination & Cure Period
+
+Any breach of this License automatically terminates all rights granted to you hereunder:
+
+- For a **first-time, unintentional** breach (such as omitting attribution or failing to link modified source code), your permitted rights will be automatically reinstated if you completely cease the violation, remove non-compliant distributions, and remedy the breach within **15 calendar days** of receiving written notice from the Copyright Holder;
+- For any **intentional** breach (including knowingly selling/reselling the Software, soliciting tips/donations, injecting ads or gated traffic links, or publishing closed-source rebrands), repeated breach, or failure to cure within the cure period, all rights terminate permanently, and the Copyright Holder reserves all legal rights to seek civil and other remedies under applicable law.
+
+### Section 10. No Warranty, Limitation of Liability & Non-Affiliation
+
+1. **AS IS**: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, CONTINUOUS AVAILABILITY, NON-INFRINGEMENT, OR FUTURE COMPATIBILITY WITH TARGET WEBSITES.
+2. **Limitation of Liability**: TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES ARISING FROM DOWNLOADING, INSTALLING, USING, MODIFYING, OR INABILITY TO USE THE SOFTWARE.
+3. **Non-Affiliation**: This Software is an independent third-party UI styling tool and has no official affiliation with, endorsement by, sponsorship from, or partnership with Mojang AB, Microsoft Corporation, or NetEase.
+
+### Section 11. Acceptance, Reservation of Rights, Governing Law & Prevailing Language
+
+1. **Acceptance**: Downloading, installing, copying, modifying, or externally distributing the Software constitutes your full acceptance of all terms of this License.
+2. **Reservation of Rights**: All rights not expressly granted under this License are reserved by the Copyright Holder.
+3. **Severability**: If any provision of this License is held invalid or unenforceable by a court of competent jurisdiction, that provision shall be enforced to the maximum extent permissible or severed without affecting the validity of the remaining provisions.
+4. **Governing Law**: This License shall be governed by and construed in accordance with the laws of the People's Republic of China (excluding its conflict-of-laws rules).
+5. **Prevailing Language**: This English version is provided alongside the Chinese text for international users, store review, and cross-border enforcement. In the event of any discrepancy between the Chinese and English texts, the Chinese version shall prevail.

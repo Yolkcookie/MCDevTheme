@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MCDevTheme - 开发者平台主题管理器",
   "short_name": "MCDevTheme",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "适用于开发者内容管理平台的第三方多主题美化与配色管理器：内置原皮及8套可软卸载皮肤（方块世界、简约浅白、极客暗黑、居家木纹、极简工业、奶油曲奇、橙色警告、贺新春），支持本地 JSON 主题包导入。",
   "icons": {
     "16": "icons/icon16.png",
@@ -38,7 +38,8 @@
         "src/styles/base.css",
         "src/styles/components.css",
         "src/styles/pages.css",
-        "src/styles/switcher.css"
+        "src/styles/switcher.css",
+        "src/styles/privacy.css"
       ],
       "run_at": "document_start"
     },
@@ -48,6 +49,7 @@
       ],
       "js": [
         "src/shared/color-picker.js",
+        "src/shared/privacy.js",
         "src/content/content.js"
       ],
       "run_at": "document_end"

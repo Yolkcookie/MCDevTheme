@@ -1,0 +1,643 @@
+/* ==========================================================================
+   隐私防护：不可逆纯色块遮盖样式（背景色 + 提亮 5%，全主题与原皮均独立生效）
+   说明：严禁使用模糊或半透明打码，统一采用实心纯色层 + 文本/子像素隐形双保险，
+   防止任何去模糊/AI 还原算法破解，同时使用规范化色块尺寸避免长度侧信道泄露。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. 通用纯色遮罩工具类（由 src/shared/privacy.js 动态标记并注入实时背景提亮色）
+   -------------------------------------------------------------------------- */
+.mcdev-pmask-block,
+.mcdev-pmask-cell,
+.mcdev-pmask-inline {
+  position: relative !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.mcdev-pmask-block *,
+.mcdev-pmask-block *::before,
+.mcdev-pmask-block *::after,
+.mcdev-pmask-cell *,
+.mcdev-pmask-cell *::before,
+.mcdev-pmask-cell *::after,
+.mcdev-pmask-inline *,
+.mcdev-pmask-inline *::before,
+.mcdev-pmask-inline *::after {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+.mcdev-pmask-block img,
+.mcdev-pmask-block svg,
+.mcdev-pmask-block canvas,
+.mcdev-pmask-block i,
+.mcdev-pmask-cell img,
+.mcdev-pmask-cell svg,
+.mcdev-pmask-cell canvas,
+.mcdev-pmask-cell i,
+.mcdev-pmask-inline img,
+.mcdev-pmask-inline svg,
+.mcdev-pmask-inline canvas,
+.mcdev-pmask-inline i {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.mcdev-pmask-block::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+.mcdev-pmask-cell::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 3px 10px !important;
+  min-height: 18px !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+.mcdev-pmask-inline {
+  display: inline-block !important;
+  width: 136px !important;
+  max-width: 100% !important;
+  min-height: 1.15em !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.mcdev-pmask-inline::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+/* 账号管理/详情行右侧值列：保留「修改 / 换绑 / 退回保证金」等操作按钮，纯色块定宽遮盖资料值（零破坏 Vue TextNode） */
+.mcdev-pmask-col-value {
+  font-size: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.mcdev-pmask-col-value::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 148px !important;
+  max-width: 72% !important;
+  height: 18px !important;
+  vertical-align: middle !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+}
+
+.mcdev-pmask-col-value > .modify,
+.mcdev-pmask-col-value > .qqmodify,
+.mcdev-pmask-col-value > .remainDay_text,
+.mcdev-pmask-col-value > .remainDay_text_green,
+.mcdev-pmask-col-value > .remainDay_text_grey,
+.mcdev-pmask-col-value > .MC_Theme_Vanilla,
+.mcdev-pmask-col-value > button,
+.mcdev-pmask-col-value > .el-button {
+  font-size: 14px !important;
+  vertical-align: middle !important;
+  -webkit-text-fill-color: currentColor !important;
+  user-select: auto !important;
+  -webkit-user-select: auto !important;
+}
+
+.mcdev-pmask-col-value > .modify,
+.mcdev-pmask-col-value > .qqmodify,
+.mcdev-pmask-col-value > .remainDay_text_green {
+  color: var(--mcdev-link, #87b738) !important;
+}
+
+.mcdev-pmask-col-value > .remainDay_text,
+.mcdev-pmask-col-value > .remainDay_text_grey {
+  color: var(--mcdev-text-muted, #a8a8a8) !important;
+}
+
+/* 输入框 / 文本域 / 下拉框实心色块覆盖（仅在有值时动态附加，保留空表单占位提示） */
+.mcdev-pmask-input {
+  position: relative !important;
+}
+
+.mcdev-pmask-input input,
+.mcdev-pmask-input textarea {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.mcdev-pmask-input::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 5px 10px !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+/* 证件照 / 银行卡照等敏感媒体实心遮盖 */
+.mcdev-pmask-media {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.mcdev-pmask-media img,
+.mcdev-pmask-media canvas,
+.mcdev-pmask-media svg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.mcdev-pmask-media::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+/* 单行「键：值」段落（如结算详情弹窗、单作品总收益）：保留清晰键名前缀，实心色块定宽遮盖数值 */
+.mcdev-pmask-kv {
+  font-size: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.mcdev-pmask-kv * {
+  display: none !important;
+}
+
+.mcdev-pmask-kv::before {
+  content: attr(data-mcdev-mask-label) !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: var(--mcdev-text-primary, #ffffff) !important;
+  -webkit-text-fill-color: currentColor !important;
+  vertical-align: middle !important;
+  margin-right: 6px !important;
+}
+
+.mcdev-pmask-kv::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 136px !important;
+  max-width: 55% !important;
+  height: 17px !important;
+  vertical-align: middle !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+}
+
+/* 带固定后缀的标题（如「{组件名} 收益统计」）：色块遮盖左侧组件名并保留清晰后缀 */
+.mcdev-pmask-suffix {
+  font-size: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.mcdev-pmask-suffix::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 144px !important;
+  max-width: 52% !important;
+  height: 22px !important;
+  vertical-align: middle !important;
+  margin-right: 8px !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+}
+
+.mcdev-pmask-suffix::after {
+  content: attr(data-mcdev-mask-suffix) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: var(--mcdev-text-primary, #ffffff) !important;
+  -webkit-text-fill-color: currentColor !important;
+  vertical-align: middle !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. 首帧 0ms 防闪烁静态规则（在 document_start 即时遮盖，杜绝加载瞬间泄密）
+   -------------------------------------------------------------------------- */
+
+/* [开关 1] 隐藏收益数据：首页收益与下载统一替换为固定字符 "***"（原文本归零隐藏，彻底杜绝从长度判断位数），数据分析图表与保证金使用定宽纯色块 */
+html[data-mcdev-privacy-income="true"] .datas .datas-content .data-item .datas-number,
+html[data-mcdev-privacy-income="true"] .datas .datas-content .data-item > p.color3 {
+  position: relative !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-income="true"] .datas .datas-content .data-item .datas-number {
+  gap: 0 !important;
+  min-height: 28px !important;
+}
+
+html[data-mcdev-privacy-income="true"] .datas .datas-content .data-item > p.color3 {
+  min-height: 18px !important;
+}
+
+html[data-mcdev-privacy-income="true"] .datas .datas-content .data-item .datas-number .icon {
+  display: none !important;
+}
+
+html[data-mcdev-privacy-income="true"] .datas .datas-content .data-item .datas-number::after {
+  content: "***" !important;
+  position: static !important;
+  display: inline-block !important;
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  color: var(--mcdev-text-primary, #ffffff) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background-color: transparent !important;
+}
+
+html[data-mcdev-privacy-income="true"] .datas .datas-content .data-item > p.color3::after {
+  content: "***" !important;
+  position: static !important;
+  display: inline-block !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.14em !important;
+  color: var(--mcdev-text-muted, hsla(0, 0%, 100%, 0.6)) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background-color: transparent !important;
+}
+
+html[data-mcdev-privacy-income="true"] .Edit .echarts,
+html[data-mcdev-privacy-income="true"] .Edit [_echarts_instance_],
+html[data-mcdev-privacy-income="true"] .Edit .pieEchart {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+html[data-mcdev-privacy-income="true"] .Edit .echarts canvas,
+html[data-mcdev-privacy-income="true"] .Edit [_echarts_instance_] canvas,
+html[data-mcdev-privacy-income="true"] .Edit .pieEchart canvas {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+html[data-mcdev-privacy-income="true"] .Edit .echarts::after,
+html[data-mcdev-privacy-income="true"] .Edit [_echarts_instance_]::after,
+html[data-mcdev-privacy-income="true"] .Edit .pieEchart::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask-sunken, #242321)) !important;
+  border-radius: var(--mcdev-radius-md, 6px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+html[data-mcdev-privacy-income="true"] .box-deposit .depositAmount .money {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  user-select: none !important;
+}
+
+html[data-mcdev-privacy-income="true"] .box-deposit .depositAmount .money::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 96px !important;
+  height: 18px !important;
+  vertical-align: middle !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+}
+
+/* 收益详情弹窗（IncomesDetail）上半区各项收益/税费/分成金额（严格定宽纯色块，防位数泄露） */
+html[data-mcdev-privacy-income="true"] .top-wrapper .top-item > span:not(.top-item-label),
+html[data-mcdev-privacy-sensitive="true"] .top-wrapper .top-total .top-item > span:not(.top-item-label) {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-income="true"] .top-wrapper .top-item > span:not(.top-item-label)::after,
+html[data-mcdev-privacy-sensitive="true"] .top-wrapper .top-total .top-item > span:not(.top-item-label)::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 96px !important;
+  height: 18px !important;
+  vertical-align: middle !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask-sunken, #242321)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+}
+
+html[data-mcdev-privacy-income="true"] .top-wrapper .top-item > span.top-item-value_highlight::after,
+html[data-mcdev-privacy-sensitive="true"] .top-wrapper .top-total .top-item > span.top-item-value_highlight::after {
+  width: 112px !important;
+  height: 24px !important;
+}
+
+/* [开关 2] 隐藏组件信息：全站通用 NameColumn (.nameWrapper) 与数据分析对比作品标签 */
+html[data-mcdev-privacy-component="true"] .nameWrapper .common-text-limit-1,
+html[data-mcdev-privacy-component="true"] .nameWrapper .bottom,
+html[data-mcdev-privacy-component="true"] .Edit .compare .itemDataTrace .compare-content .common-text-limit-1,
+html[data-mcdev-privacy-component="true"] .picked .item-list .item .compare-content .common-text-limit-1 {
+  position: relative !important;
+  display: inline-block !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-component="true"] .nameWrapper .common-text-limit-1 {
+  width: 138px !important;
+  max-width: 100% !important;
+  min-height: 18px !important;
+}
+
+html[data-mcdev-privacy-component="true"] .nameWrapper .bottom {
+  display: block !important;
+  width: 152px !important;
+  max-width: 100% !important;
+  min-height: 16px !important;
+  margin-top: 3px !important;
+}
+
+html[data-mcdev-privacy-component="true"] .Edit .compare .itemDataTrace .compare-content .common-text-limit-1,
+html[data-mcdev-privacy-component="true"] .picked .item-list .item .compare-content .common-text-limit-1 {
+  min-width: 96px !important;
+  min-height: 16px !important;
+}
+
+html[data-mcdev-privacy-component="true"] .nameWrapper .common-text-limit-1::after,
+html[data-mcdev-privacy-component="true"] .nameWrapper .bottom::after,
+html[data-mcdev-privacy-component="true"] .Edit .compare .itemDataTrace .compare-content .common-text-limit-1::after,
+html[data-mcdev-privacy-component="true"] .picked .item-list .item .compare-content .common-text-limit-1::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+/* [开关 3] 隐藏敏感资料：顶栏头像与昵称/邀请码、账号头像/简介框/收益金额/绑定邮箱、基础等级、月度能力贡献、收益详情敏感资料 */
+html[data-mcdev-privacy-sensitive="true"] .navbar .right-menu .menu-item img.img-border,
+html[data-mcdev-privacy-sensitive="true"] .el-dropdown-menu.user-dropdown .dropdown-item img.img-border,
+html[data-mcdev-privacy-sensitive="true"] .body .userContent img.developerHeadImg,
+html[data-mcdev-privacy-sensitive="true"] .el-dialog img.developerHeadImg,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .contribute .contribute-pic img.contribute-img,
+html[data-mcdev-privacy-sensitive="true"] .members .el-table img {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E") !important;
+  object-fit: none !important;
+  object-position: -99999px -99999px !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .navbar .right-menu .menu-item img.img-border {
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask-header, #33312f)) !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .contribute .contribute-pic img.contribute-img {
+  border-radius: var(--mcdev-radius-md, 6px) !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .navbar .right-menu .menu-item:has(.img-border) > div > div,
+html[data-mcdev-privacy-sensitive="true"] .el-dropdown-menu.user-dropdown .title-text > p:first-child,
+html[data-mcdev-privacy-sensitive="true"] .body .userContent .private-email-item > span:first-child,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .el-table .table-text.my-text,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .el-table .table-text.my-rank,
+html[data-mcdev-privacy-sensitive="true"] .level_tab_btn > div > p.text {
+  position: relative !important;
+  display: inline-block !important;
+  min-width: 84px !important;
+  min-height: 16px !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* 收益详情弹窗下半区（供应商姓名/银行/卡号）定宽纯色块，避免从长度反推姓名或卡号位数 */
+html[data-mcdev-privacy-sensitive="true"] .bottom-wrapper .bottom-item > span:not(.bottom-item-label) {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .bottom-wrapper .bottom-item > span:not(.bottom-item-label)::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 136px !important;
+  height: 16px !important;
+  vertical-align: middle !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .level_tab_btn > div > p.text {
+  min-width: 64px !important;
+  min-height: 14px !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .navbar .right-menu .menu-item:has(.img-border) > div > div i,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .el-table .table-text.my-text img {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .navbar .right-menu .menu-item:has(.img-border) > div > div::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask-header, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .el-dropdown-menu.user-dropdown .title-text > p:first-child::after,
+html[data-mcdev-privacy-sensitive="true"] .body .userContent .private-email-item > span:first-child::after,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .el-table .table-text.my-text::after,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .el-table .table-text.my-rank::after,
+html[data-mcdev-privacy-sensitive="true"] .level_tab_btn > div > p.text::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+/* 基础等级图标、等级标题（保持块级定位紧贴图标右侧）、经验阶梯、进度条、升阶任务及月度能力贡献详情区 */
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-icon {
+  background-image: none !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-md, 6px) !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-disc {
+  position: relative !important;
+  width: 168px !important;
+  max-width: calc(100% - 95px) !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-disc::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 16px !important;
+  bottom: 16px !important;
+  left: 0 !important;
+  right: 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .contribute .contribute-details {
+  flex: 1 1 auto !important;
+  min-width: 220px !important;
+  min-height: 92px !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-exp,
+html[data-mcdev-privacy-sensitive="true"] .body .level .el-progress,
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-notice,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .contribute .contribute-details {
+  position: relative !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-exp *,
+html[data-mcdev-privacy-sensitive="true"] .body .level .el-progress *,
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-notice *,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .contribute .contribute-details * {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-exp::after,
+html[data-mcdev-privacy-sensitive="true"] .body .level .el-progress::after,
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-notice::after,
+html[data-mcdev-privacy-sensitive="true"] .contribute-container .contribute .contribute-details::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 2px 0 !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-md, 6px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .level .level-notice::after {
+  inset: 6px !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask-sunken, #242321)) !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .userContent .authInfo {
+  position: relative !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .userContent .authInfo * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .userContent .authInfo::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 8px !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask-sunken, #242321)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+  pointer-events: none !important;
+  z-index: 6 !important;
+}
+
+/* 账号管理页中的「我的收益 / 未提取收益 / 我的竞拍保证金」首帧防闪现（隐藏收益或隐藏敏感资料任一开启均遮盖） */
+html[data-mcdev-privacy-sensitive="true"] .body .userContent .el-col.money:not(:has(.backDeposit)),
+html[data-mcdev-privacy-income="true"] .body .userContent .el-col.money:not(:has(.backDeposit)) {
+  font-size: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-mcdev-privacy-sensitive="true"] .body .userContent .el-col.money:not(:has(.backDeposit))::before,
+html[data-mcdev-privacy-income="true"] .body .userContent .el-col.money:not(:has(.backDeposit))::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 124px !important;
+  height: 18px !important;
+  vertical-align: middle !important;
+  background-color: var(--mcdev-mask-bg, var(--mcdev-privacy-mask, #33312f)) !important;
+  border-radius: var(--mcdev-radius-sm, 4px) !important;
+}

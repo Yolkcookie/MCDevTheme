@@ -7,6 +7,10 @@
 
   const toggleEnabled = document.getElementById('toggle-enabled');
   const toggleTopSwitcher = document.getElementById('toggle-top-switcher');
+  const togglePrivacyIncome = document.getElementById('toggle-privacy-income');
+  const togglePrivacyComponent = document.getElementById('toggle-privacy-component');
+  const togglePrivacySensitive = document.getElementById('toggle-privacy-sensitive');
+  const privacyToggleAllBtn = document.getElementById('privacy-toggle-all');
   const popupBody = document.getElementById('popup-body');
   const themeList = document.getElementById('theme-list');
   const accentSection = document.getElementById('accent-section');
@@ -57,6 +61,9 @@
     const merged = Object.assign({}, state, patch);
     if (patch && patch.customColors) {
       merged.customColors = Object.assign({}, state.customColors, patch.customColors);
+    }
+    if (patch && patch.privacy) {
+      merged.privacy = Object.assign({}, state.privacy, patch.privacy);
     }
     state = core.normalizeSettings(merged);
     render();
@@ -340,6 +347,18 @@
     }
   }
 
+  function renderPrivacyControls() {
+    const p = state.privacy || core.DEFAULT_PRIVACY;
+    if (togglePrivacyIncome) togglePrivacyIncome.checked = !!p.hideIncome;
+    if (togglePrivacyComponent) togglePrivacyComponent.checked = !!p.hideComponent;
+    if (togglePrivacySensitive) togglePrivacySensitive.checked = !!p.hideSensitive;
+    if (privacyToggleAllBtn) {
+      const anyOn = !!(p.hideIncome || p.hideComponent || p.hideSensitive);
+      privacyToggleAllBtn.textContent = anyOn ? '全部关闭' : '一键全开';
+      privacyToggleAllBtn.classList.toggle('is-active', anyOn);
+    }
+  }
+
   function render() {
     core.applyThemeToRoot(document.documentElement, state);
 
@@ -349,6 +368,7 @@
 
     renderThemeList();
     renderAccentPicker();
+    renderPrivacyControls();
   }
 
   importPackBtn.addEventListener('click', () => {
@@ -394,6 +414,38 @@
   toggleTopSwitcher.addEventListener('change', () => {
     saveState({ showTopSwitcher: toggleTopSwitcher.checked });
   });
+
+  if (togglePrivacyIncome) {
+    togglePrivacyIncome.addEventListener('change', () => {
+      saveState({ privacy: { hideIncome: togglePrivacyIncome.checked } });
+    });
+  }
+
+  if (togglePrivacyComponent) {
+    togglePrivacyComponent.addEventListener('change', () => {
+      saveState({ privacy: { hideComponent: togglePrivacyComponent.checked } });
+    });
+  }
+
+  if (togglePrivacySensitive) {
+    togglePrivacySensitive.addEventListener('change', () => {
+      saveState({ privacy: { hideSensitive: togglePrivacySensitive.checked } });
+    });
+  }
+
+  if (privacyToggleAllBtn) {
+    privacyToggleAllBtn.addEventListener('click', () => {
+      const p = state.privacy || core.DEFAULT_PRIVACY;
+      const nextVal = !(p.hideIncome || p.hideComponent || p.hideSensitive);
+      saveState({
+        privacy: {
+          hideIncome: nextVal,
+          hideComponent: nextVal,
+          hideSensitive: nextVal
+        }
+      });
+    });
+  }
 
   if (typeof chrome !== 'undefined' && chrome.storage) {
     const loadSync = () => {

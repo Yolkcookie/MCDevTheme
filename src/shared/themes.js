@@ -166,6 +166,12 @@
     'forest-bloom': 'oreui'
   };
 
+  const DEFAULT_PRIVACY = {
+    hideIncome: false,
+    hideComponent: false,
+    hideSensitive: false
+  };
+
   const DEFAULT_SETTINGS = {
     enabled: true,
     theme: 'oreui',
@@ -175,7 +181,8 @@
       snow: DEFAULT_CUSTOM_COLORS.snow,
       'cool-dark': DEFAULT_CUSTOM_COLORS['cool-dark']
     },
-    uninstalledBuiltinIds: []
+    uninstalledBuiltinIds: [],
+    privacy: Object.assign({}, DEFAULT_PRIVACY)
   };
 
   /* 运行时用户自定义已安装主题包列表 */
@@ -203,6 +210,61 @@
   function rgbToHex(r, g, b) {
     const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
     return '#' + toHex(r) + toHex(g) + toHex(b);
+  }
+
+  /* 基于背景色计算纯色隐私遮盖色：默认 HSL 明度精确提亮 5%；极白背景（L > 95%）无法再提亮时微降 5% 保持可见纯色块。 */
+  function rgbToHsl(r, g, b) {
+    const rn = r / 255;
+    const gn = g / 255;
+    const bn = b / 255;
+    const max = Math.max(rn, gn, bn);
+    const min = Math.min(rn, gn, bn);
+    const l = (max + min) / 2;
+    let h = 0;
+    let s = 0;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) / 6;
+      else if (max === gn) h = ((bn - rn) / d + 2) / 6;
+      else h = ((rn - gn) / d + 4) / 6;
+    }
+    return { h, s, l };
+  }
+
+  function hslToRgb(h, s, l) {
+    if (s === 0) {
+      const v = Math.round(l * 255);
+      return { r: v, g: v, b: v };
+    }
+    const hue2rgb = (p, q, t) => {
+      let tt = t;
+      if (tt < 0) tt += 1;
+      if (tt > 1) tt -= 1;
+      if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+      if (tt < 1 / 2) return q;
+      if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    return {
+      r: Math.round(hue2rgb(p, q, h + 1 / 3) * 255),
+      g: Math.round(hue2rgb(p, q, h) * 255),
+      b: Math.round(hue2rgb(p, q, h - 1 / 3) * 255)
+    };
+  }
+
+  function computePrivacyMaskFromRgb(r, g, b) {
+    const hsl = rgbToHsl(r, g, b);
+    const nextL = hsl.l > 0.95 ? Math.max(0, hsl.l - 0.05) : Math.min(1, hsl.l + 0.05);
+    const rgb = hslToRgb(hsl.h, hsl.s, nextL);
+    return rgbToHex(rgb.r, rgb.g, rgb.b);
+  }
+
+  function computePrivacyMaskHex(bgHex) {
+    const { r, g, b } = hexToRgb(bgHex);
+    return computePrivacyMaskFromRgb(r, g, b);
   }
 
   function mixHex(hex1, hex2, weight2) {
@@ -432,6 +494,9 @@
         '--mcdev-bg-surface-hover': surfaceHover,
         '--mcdev-bg-surface-sunken': surfaceSunken,
         '--mcdev-bg-surface-deep': mixHex(p.canvas, '#000000', 0.08),
+        '--mcdev-privacy-mask': computePrivacyMaskHex(p.surface),
+        '--mcdev-privacy-mask-sunken': computePrivacyMaskHex(surfaceSunken),
+        '--mcdev-privacy-mask-header': computePrivacyMaskHex(p.header),
         '--mcdev-bg-overlay': 'rgba(15, 23, 42, 0.36)',
         '--mcdev-loading-bg': 'rgba(255, 255, 255, 0.8)',
         '--mcdev-header-text': headerText,
@@ -576,6 +641,9 @@
       '--mcdev-bg-surface-hover': surfaceHover,
       '--mcdev-bg-surface-sunken': surfaceSunken,
       '--mcdev-bg-surface-deep': mixHex(p.canvas, '#000000', 0.3),
+      '--mcdev-privacy-mask': computePrivacyMaskHex(p.surface),
+      '--mcdev-privacy-mask-sunken': computePrivacyMaskHex(surfaceSunken),
+      '--mcdev-privacy-mask-header': computePrivacyMaskHex(p.header),
       '--mcdev-bg-overlay': 'rgba(0, 0, 0, 0.65)',
       '--mcdev-loading-bg': 'rgba(20, 20, 24, 0.72)',
       '--mcdev-header-text': headerText,
@@ -945,6 +1013,13 @@
     const rawUninstalled = Array.isArray(src.uninstalledBuiltinIds) ? src.uninstalledBuiltinIds : [];
     const uninstalledBuiltinIds = [...new Set(rawUninstalled.filter((id) => REMOVABLE_BUILTIN_IDS.includes(id)))];
 
+    const rawPrivacy = (src.privacy && typeof src.privacy === 'object') ? src.privacy : {};
+    const privacy = {
+      hideIncome: rawPrivacy.hideIncome === true,
+      hideComponent: rawPrivacy.hideComponent === true,
+      hideSensitive: rawPrivacy.hideSensitive === true
+    };
+
     let chosen = src.theme || src.fixedTheme || DEFAULT_SETTINGS.theme;
     if (LEGACY_THEME_MAP[chosen]) chosen = LEGACY_THEME_MAP[chosen];
 
@@ -954,7 +1029,8 @@
       showTopSwitcher: merged.showTopSwitcher,
       pixelHeadingFont: merged.pixelHeadingFont,
       customColors,
-      uninstalledBuiltinIds
+      uninstalledBuiltinIds,
+      privacy
     };
     const { map, order } = getActiveThemeRegistry(tempSafe);
     if (map[chosen]) {
@@ -977,11 +1053,19 @@
     rootEl.dataset.mcdevWoodAssetsReady = '1';
   }
 
+  function applyPrivacyAttributesToRoot(rootEl, safe) {
+    if (!rootEl || !safe || !safe.privacy) return;
+    rootEl.setAttribute('data-mcdev-privacy-income', safe.privacy.hideIncome ? 'true' : 'false');
+    rootEl.setAttribute('data-mcdev-privacy-component', safe.privacy.hideComponent ? 'true' : 'false');
+    rootEl.setAttribute('data-mcdev-privacy-sensitive', safe.privacy.hideSensitive ? 'true' : 'false');
+  }
+
   function applyThemeToRoot(rootEl, settings) {
     if (!rootEl) return null;
     injectWoodAssetVars(rootEl);
     syncPackStyles(rootEl.ownerDocument || document);
     const safe = normalizeSettings(settings);
+    applyPrivacyAttributesToRoot(rootEl, safe);
     if (!safe.enabled || safe.theme === 'original') {
       clearCustomAccentVars(rootEl);
       rootEl.removeAttribute('data-mcdev-scheme');
@@ -1028,9 +1112,12 @@
     BUILTIN_PACK_IDS,
     REMOVABLE_BUILTIN_IDS,
     DEFAULT_SETTINGS,
+    DEFAULT_PRIVACY,
     DEFAULT_CUSTOM_COLORS,
     PRESET_COLORS,
     normalizeHexColor,
+    computePrivacyMaskFromRgb,
+    computePrivacyMaskHex,
     validateAndNormalizePack,
     getInstalledPacks,
     setInstalledPacks,
